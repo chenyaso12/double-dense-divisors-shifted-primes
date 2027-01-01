@@ -1,0 +1,718 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[left=28mm,right=28mm,top=26mm,bottom=27mm,headheight=16pt,headsep=7mm,footskip=13mm]{geometry}
+\usepackage{hyperref}
+\hypersetup{unicode=true,colorlinks=true,linkcolor=black,citecolor=black,urlcolor=black,pdftitle={Unified counting of doubly dense divisors and shifted primes},pdfauthor={Pengcheng Chen}}
+% English manuscript, standard LaTeX font encoding
+\linespread{1.12}
+\setlength{\parskip}{0pt plus .4pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\proofname}{Proof}
+\newtheoremstyle{paper}{7pt plus 2pt}{6pt plus 2pt}{\normalfont}{}{\bfseries}{}{.8em}{}
+\theoremstyle{paper}
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}{Proposition}
+\newtheorem{lem}{Lemma}
+\newtheorem{cor}{Corollary}
+\newtheorem{impcor}{Strengthened Corollary}
+\newcommand{\e}{\mathrm e}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:#1}}
+\newcommand{\startpaper}{\begin{center}\vspace*{1.2ex}{\LARGE\bfseries Unified counting of doubly dense divisors and shifted primes\par}\vspace{1.3ex}\end{center}}
+\newenvironment{summary}{\begin{list}{}{\setlength\leftmargin{1.5em}\setlength\rightmargin{1.5em}}\item\relax\small\textbf{Abstract}\quad}{\end{list}\vspace{.5ex}}
+\makeatletter
+\def\ps@review{\def\@oddhead{\vbox{\hbox to\textwidth{\small Doubly dense divisors and shifted primes\hfil\thepage}\vskip 3pt\hrule height .35pt}}\let\@evenhead\@oddhead\def\@oddfoot{}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{review}
+\allowdisplaybreaks[2]
+\widowpenalty=8500
+\clubpenalty=8500
+\raggedbottom
+
+\newcommand{\B}{\mathcal B}
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\C}{\mathcal C}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\ph}{\varphi}
+\newcommand{\pmin}{P^-}
+\newcommand{\pmax}{P^+}
+\begin{document}
+\thispagestyle{plain}
+\startpaper
+\begin{center}Pengcheng Chen\\[.4ex]1 January 2027\end{center}
+\begin{summary}
+A positive integer $n$ is called doubly $y$-dense if, after retaining only those of its positive divisors whose own consecutive positive divisors have ratios at most $y$, the resulting sequence still contains $1,n$ and has consecutive ratios at most $y$.
+In a fixed proportional interval $(AX,BX]$ ($0<A<B\le1$), imposing simultaneously that $n+2$ is prime and that $\pmax(n)\le X^{0.33}$, we prove that the number of such integers, uniformly for $3\le y\le X$, has order of magnitude
+$X(\log y)^\alpha/(\log X)^{1+\alpha}$, where $\alpha=\lambda_{1/2}=2.46206\ldots$ is the counting exponent of Sarajian and Weingartner.
+The lower bound of the same order permits exactly two factors of $3$, with all other prime factors distinct. In the fully squarefree case the exact starting point is $5$.
+The proof first constructs prefixes satisfying the restrictions on small prime factors, then uses triply well-factorable weights to retain shifted primes, and finally applies a reverse upper-bound sieve to the part with excessively large largest prime factor.
+At the end we give strengthened corollaries with smoothness exponents $0.310$ and $0.288$, respectively.
+
+\smallskip\noindent\textbf{Keywords}\quad dense divisors, shifted primes, linear sieve, triply well-factorable weights, largest prime factor
+\end{summary}
+
+\section{Problem and results}
+List the prime factors of a positive integer in nondecreasing order, counting multiplicity. $\pmax(n),\pmin(n)$ denote its largest and smallest prime factors, respectively, with the conventions $\pmax(1)=1,\ \pmin(1)=+\infty$. Write $\PP$ for the set of primes and $\mu$ for the M\"obius function. Fix $0<A<B\le1$, and write $I_X=(AX,BX]$ and $L=\log X$. All logarithms are natural, and all terminating decimals denote the exact rational numbers written. All counting estimates concern $X\to\infty$; uniformity means that both the implied constants and the threshold of validity are independent of $y$.
+
+A positive integer $n$ is called singly $y$-dense if the ratios of any two consecutive positive divisors of $n$, listed in increasing order, are at most $y$; denote the set of such integers by $D_{1,y}$. If $\{d:d\mid n,\ d\in D_{1,y}\}$ contains $1,n$ and has consecutive ratios in the same ordering at most $y$, write $n\in D_{2,y}$. For example, $12\in D_{2,2}$, whereas $6\notin D_{2,2}$, since the qualifying divisors of the latter are $1,2,6$.
+
+\begin{thm}\label{thm:main}
+Let $\alpha=\lambda_{1/2}$, defined below. Uniformly for all real $3\le y\le X$, we have
+\begin{equation}\label{eq:main}
+ \#\{n\in I_X\cap D_{2,y}:n+2\in\PP,\ \pmax(n)\le X^{0.33}\}
+ \asymp_{A,B} \frac XL\left(\frac{\log y}{L}\right)^\alpha .
+\end{equation}
+The result is unchanged if we additionally impose $n=9m$, $(m,6)=1$, and $\mu^2(m)=1$. If instead we require $\mu^2(n)=1$, the same estimate holds uniformly for $5\le y\le X$. In each formula the largest-prime-factor condition may be omitted. Neither the starting point $3$ nor the starting point $5$ in the fully squarefree case can be lowered: below the respective starting point the count is zero for sufficiently large $X$.
+\end{thm}
+
+Sarajian and Weingartner \cite[Theorems 1, 2, and 5]{SW} established the counting order for multiply dense ordinary integers and studied intersections of the supports of the upper and lower sieves. Pomerance and Weingartner \cite[Theorem 1]{PW} studied shifted primes satisfying prime-factor prefix restrictions, with a threshold function satisfying $\theta(m)\ge m$. For fixed $y$, we need to handle a threshold of order $m^{1/2}$. In the problem of practical numbers and a fixed shift, Aquila \cite[Proposition 3.1]{Aq} has already used divisors close to the square root and rough cofactors to control representation multiplicities. The requirement on the largest prime factor here is stricter. For this reason, the product of specified factors must exceed the square root, after which a reverse subtraction is applied to the same collection of ordered records. If only the largest prime factor of $p-h$ is restricted, Lichtman \cite[Theorem 1.1]{LiSmooth} has established a lower bound with exponent $0.2844$. This paper studies how matching upper and lower bounds uniform in $y$ can still be obtained when prefix, shifted-prime, and largest-prime-factor conditions are imposed on the same integer. Our lower bound is furnished by composite numbers and does not concern a lower bound for two numbers being prime simultaneously.
+
+\subsection{Comparison sets defined prime factor by prime factor}
+First, for any $a>0$, define two classes. Write $n=p_1\cdots p_j$, $p_1\le\cdots\le p_j$, and $d_i=p_1\cdots p_i,\ d_0=1$. Include $1$ in both of the following classes and impose the respective condition on each $p_i$:
+\[
+ \B_{a,y}:\quad p_i\le y d_{i-1}^a,\qquad
+ \B^*_{a,y}:\quad p_i\le\max\{y,(y d_{i-1})^a\}.
+\]
+Both upper limits are nondecreasing in the preceding product. By \cite[Theorem 2]{SW},
+\begin{equation}\label{eq:sand}
+ \B^*_{1/2,y}\subseteq D_{2,y}\subseteq \B_{1/2,y}\qquad(y\ge2).
+\end{equation}
+For $a>0$, the exponent used here can be defined by the limit
+\[
+ \lambda_a=\lim_{U\to\infty}
+ \frac{\log U-\log\#(\B_{a,2}\cap[1,U])}{\log\log U}.
+\]
+By \cite[Theorem 3, equation (4), Theorem 4, and Table 2]{SW}, the limit exists and is positive, equals $\lambda_a$ as defined there, and uniformly for $U\ge w\ge2$,
+\begin{equation}\label{eq:SW}
+ \#(\B_{a,w}\cap[1,U])\asymp_a U\left(\frac{\log w}{\log U}\right)^{\lambda_a}.
+\end{equation}
+The squarefree subset satisfies the same upper bound, and its lower bound holds for $w\ge w_0(a)$. We use the squarefree lower bound only in this range. In particular, $\lambda_{1/2}=2.46206\ldots$.
+
+From now on fix $g\ge1$ and take $a=1/g$. Then $\B^*_{a,y}\subseteq\B_{a,y}$. Fix $h\in\mathbb Z\setminus\{0\}$, and let $\ell_1<\ell_2<\cdots$ denote the primes not dividing $h$, with $P_i=\prod_{j\le i}\ell_j,\ P_0=1$. Define
+\begin{equation}\label{eq:ystart}
+ y_{\rm U}=\max_{i\ge1}\frac{\ell_i}{P_{i-1}^a},
+ \qquad y_{\rm L}=\max_{i\ge1}\min\{\ell_i,\ell_i^g/P_{i-1}\}.
+\end{equation}
+Since $\log P_{i-1}\sim\ell_i$, both maxima are attained at finite positions.
+\begin{thm}\label{thm:general}
+Let $1\le g<67/33$, $\beta=0.33$. Take $\mathcal A=\B_{a,y}$ or $\B^*_{a,y}$. Then uniformly for $\ell_1\le y\le X$,
+\begin{equation}\label{eq:general}
+ \#\{n\in I_X\cap\mathcal A:n+h\in\PP,\ \pmax(n)\le X^\beta\}
+ \asymp_{A,B,g,h,\beta} \frac XL\left(\frac{\log y}{L}\right)^{\lambda_a}.
+\end{equation}
+When squarefreeness is required, the starting points of the two classes are replaced by $y_{\rm U}$ and $y_{\rm L}$, respectively. Each starting point is exact: below it the count is zero for sufficiently large $X$. The largest-prime-factor restriction may be omitted, and $n$ may also be required to be composite.
+\end{thm}
+
+The zero ranges are immediate. For sufficiently large $X$, the primality of $n+h>|h|$ implies $(n,h)=1$. In the general case, if $\ell_1$ cannot be included, there can be no large sample. In the squarefree case choose a maximizing position $i$ in \eqref{eq:ystart}. If $y$ is below the starting point, even after using all smaller allowed primes, $\ell_i$ cannot be the next factor. Skipping it cannot permit a larger prime either, so $n\le P_{i-1}$.
+
+The proof proceeds in two directions. The upper bound stops the ascending product when it first reaches a small power and controls all stopping points by weighted counting of ordinary integers. The lower bound identifies the complete small-prime-factor part under a fixed sieve limit, and then appends an ordered list of primes. The resulting modulus exceeds the square root, while the cofactor is short enough to contain at most one prime above the prescribed upper limit. This allows the two sieve selections to be subtracted using the same representation counts. Only Section \ref{sec:improve} uses the additional distribution theorems needed for the strengthened corollaries.
+
+\section{Stopping prefixes and a uniform upper bound}\label{sec:up}
+Below $\lambda=\lambda_a$, and $\ph,\tau,\omega$ denote Euler's totient, the number of positive divisors, and the number of distinct prime factors, respectively. Set
+\[
+ W(n)=\prod_{\substack{p\mid n\\p>2}}\frac{p-1}{p-2},\quad
+ R(z)=\prod_{p\le z}(1-1/p),\quad
+ V(z)=\prod_{2<p\le z}\left(1-\frac1{p-1}\right).
+\]
+Products and sums over prime variables are restricted to primes. By Mertens' theorem, $R(z),V(z)\asymp1/\log z$, and
+\begin{equation}\label{eq:Ctwo}
+ \frac{V(z)}{R(z)}=2\prod_{2<p\le z}\left(1-\frac{1}{(p-1)^2}\right)\longrightarrow 2C_2>0 .
+\end{equation}
+
+\subsection{An identity for the square upper-bound sieve}
+We first give the form required by both upper-bound sieves. On a collection of primes let $0<\nu(p)<1$, put $b(p)=\nu(p)/(1-\nu(p))$, and extend multiplicatively to the squarefree integers composed of these primes. The sums below are restricted to such integers. Set
+\[
+ G(Y)=\sum_{d\le Y}b(d),\qquad
+ \xi_d=\frac{\mu(d)b(d)}{\nu(d)G(Y)}
+                \sum_{\substack{m\le Y/d\\(m,d)=1}}b(m)\quad(d\le Y).
+\]
+Then $\xi_1=1$, $|\xi_d|\le\prod_{p\mid d}(1-\nu(p))^{-1}$. From
+$1/\nu((d,e))=\sum_{r\mid(d,e)}1/b(r)$ we obtain
+\begin{equation}\label{eq:sq}
+ \sum_{d,e\le Y}\xi_d\xi_e\nu([d,e])
+ =\sum_{r\le Y}\frac1{b(r)}
+       \left(\sum_{\substack{d\le Y\\r\mid d}}\xi_d\nu(d)\right)^2
+ =\frac1{G(Y)} .
+\end{equation}
+Substitute $\xi_d$ and collect terms according to $l=dm$. In the inner sum, $\sum_{r\mid d\mid l}\mu(d)$ is nonzero only when $l=r$, so the inner sum is $\mu(r)b(r)/G(Y)$. If the specified forbidden roots are sifted out, each surviving sample has only the $d=1$ term in the corresponding square weight, whose square is 1. Thus the survivors can be bounded above by the sum of the square weights over all samples.
+
+\subsection{Stopping mass with local factors}
+\begin{lem}\label{lem:stop}
+Uniformly for $2\le y\le U$ we have
+\begin{equation}\label{eq:w}
+ \sum_{\substack{n\le U\\n\in\B_{a,y}}}W(n)
+ \ll_a U\left(\frac{\log y}{\log U}\right)^\lambda .
+\end{equation}
+Fix $0<s<10^{-4}$, let $2\le y<X^{s/100}$, and set $Y=X^s,\ Z=yY^a$. Truncate the ascending product of integers in $\B_{a,y}$ that are at least $Y$ at the first position at which it reaches $Y$. For all distinct truncated values $c$,
+\begin{equation}\label{eq:stop}
+ \sum_c\frac{R(\pmax(c))W(c)}c
+ \ll_{a,s}\left(\frac{\log y}L\right)^\lambda .
+\end{equation}
+\end{lem}
+\begin{proof}
+Write $W(n)=\sum_{d\mid n}w(d)$, where $w(d)=0$ on even integers and, on odd integers,
+$w(d)=\mu^2(d)\prod_{p\mid d}(p-2)^{-1}$. On deleting from $dm\in\B_{a,y}$ the prime factors constituting $d$, the product preceding each remaining prime factor shrinks by at most a factor of $d$, so $m\in\B_{a,yd^a}$. Multiplicity does not affect this argument. If $d\le\sqrt U$, then by \eqref{eq:SW} the number of possible $m$ is at most
+\[
+ \ll_a \frac Ud\left(\frac{\log y}{\log U}\right)^\lambda(1+\log d)^\lambda .
+\]
+When $yd^a>U/d$, the right-hand side also covers the trivial upper bound. Since $\sum w(d)d^{-1/2}<\infty$, this part of the sum satisfies \eqref{eq:w}, while the contribution of $d>\sqrt U$ is $\le U\sum_{d>\sqrt U}w(d)/d\ll U^{3/4}$.
+
+Let $P=\pmax(c)$. Stopping in the middle of a power of a single prime is allowed; even then $P\le Z$, $Y\le c\le YZ$. Append to $c$ any squarefree integer $m$ composed only of primes in $(P,Z]$. All new prime factors qualify. Their harmonic sum is
+$\prod_{P<p\le Z}(1+1/p)\asymp R(P)/R(Z)$. After normalization each prime is selected independently with probability $1/(p+1)$, hence $\E\log m\le\log Z+O(1)$. By Markov's inequality, the restriction $m\le Z^4$ still retains a fixed proportion. The first crossing position of $cm$ uniquely recovers $c$, and $W(cm)\ge W(c)$. Thus the left-hand side of \eqref{eq:stop} is at most
+\[
+ \ll R(Z)\sum_{\substack{Y\le v\le YZ^5\\v\in\B_{a,y}}}\frac{W(v)}v .
+\]
+Apply \eqref{eq:w} on $O_s(L)$ dyadic intervals and use $\log Z\asymp_{a,s}L$ to obtain the result.
+\end{proof}
+
+\subsection{Two types of forbidden roots for the cofactor}
+When $y\ge X^{s/100}$, the upper bound $O_h(X/L)$ for prime counting suffices. Otherwise, take $c,P$ from Lemma \ref{lem:stop}; then $c,P\le X^{0.001}$. It suffices to count $n=cm\in I_X$ with $(c,h)=1$, where $\pmin(m)\ge P$ and $cm+h$ is prime.
+
+For $p\le X^{0.01}$, forbid $m\equiv0\pmod p$ if $p<P$, and forbid $cm+h\equiv0\pmod p$ if $p\nmid c$. The former forbidden root must be dropped at $p=P$. The two roots coincide if $p\mid h$. Let $\rho(p)$ be the number of distinct forbidden roots. If $\rho(p)=p$ (which can occur at 2), the count is zero. Otherwise, omit primes with zero roots and put $\nu(p)=\rho(p)/p$. For an ordinary odd prime $p<P$ the factor is $(1-1/p)^2(1-1/(p-1)^2)$, and when $p\mid c$ there is the additional relative factor $(p-1)/(p-2)$. For $p>P$ there is exactly one forbidden root. Absorbing $2,P$ and primes dividing $h$ into the constant yields
+\[
+ \prod_{p\le X^{0.01}}(1-\rho(p)/p)\ll_h L^{-1}R(P)W(c).
+\]
+Use \eqref{eq:sq} with $Y_1=X^{0.1}$. After normalizing the full Euler product $\prod(1+b(p))$, we have $\E\log d=\sum\nu(p)\log p\le0.02L+O(1)$, so $G(Y_1)$ is at least a fixed proportion of the full product. The Chinese remainder theorem gives a count error of at most $2^{\omega(l)}$ for each least common multiple $l$. Since $|\xi_d|\le3^{\omega(d)}$, and a given $l$ has at most $3^{\omega(l)}$ ordered pairs, the total error is $\ll X^{0.2}L^{O(1)}$. Here and below we use fixed-order divisor moment estimates, obtained from $\tau(d)^j\le\tau_{2^j}(d)$ by expanding the multiple divisor function; here $\tau_k$ counts ordered $k$-factor decompositions of positive integers. Indeed, further splitting each factor in a $k$-factor decomposition of $p^e$ into two yields at least $e+1$ possibilities; the inequality follows by induction.
+
+Thus each $c$ contributes at most $O_h(XR(P)W(c)/(cL))+O(X^{0.2}L^{O(1)})$. Summing by \eqref{eq:stop}, the total error is $\ll X^{0.201}L^{O(1)}$. This proves the upper bound in \eqref{eq:general} without the largest-prime-factor restriction, valid for every fixed $g\ge1$.
+
+\section{The small-prime-factor part for the lower bound}\label{sec:seed}
+In this section we separate the known starting point $w_0$ for squarefree counting from the local starting point of the problem. Let $M$ be a fixed positive integer with $(M,h)=1$ and with $M,h$ of opposite parity. Write the final integer as $n=Mb$, and take $x=X/M,\ \ell=\log x$. Below, $s$ remains a sufficiently small fixed positive number, and the choice of $M$ is independent of $X,y$.
+
+\begin{lem}\label{lem:seed}
+At and above the respective starting points specified in Theorem \ref{thm:general}, we can choose $M$ and a set $\C$ of distinct odd squarefree integers with $(c,Mh)=1$, such that $Mc$ belongs to the selected comparison set and
+\begin{align}
+ x^s\le c\le x^{1.08s},\qquad &\pmax(c)^{g+1}\le M x^{1.09s},\label{eq:cs}\\
+ &\sum_{c\in\C}\frac1c\gg \ell(\log y/L)^\lambda .\label{eq:mass}
+\end{align}
+When squarefreeness is required, $M$ may be taken squarefree. All prime factors of every $c$ exceed the same fixed $T\ge\max(2,|h|,\pmax(M))$.
+\end{lem}
+\begin{proof}
+Let $y'=\min(y,x^{s/100})$, $w=w_0(y')^a$, where $w_0\ge2$ is sufficiently large for the squarefree lower bound of \eqref{eq:SW} to be applicable. For sufficiently large $X$, we have $\log w\asymp_{a,s,w_0}\log y$, $w<x^{s/2}$. Between $U_1=x^{1.02s},U_2=x^{1.06s}$, if $C(U)$ denotes the squarefree $\B_{a,w}$ counting function, then
+\begin{equation}\label{eq:sumv}
+ \sum_{\substack{U_1<v\le U_2\\v\in\B_{a,w}}}\frac{\mu^2(v)}v
+ =\frac{C(U_2)}{U_2}-\frac{C(U_1)}{U_1}+\int_{U_1}^{U_2}\frac{C(t)}{t^2}\dd t
+ \gg_{a,s}\ell(\log w/\ell)^\lambda .
+\end{equation}
+The integral gives the right-hand side, while the negative term is smaller by one logarithmic factor.
+
+Let $\mathcal P_T=\prod_{p\le T}p$. Write each $v$ in the above sum as $dc$, where $d=(v,\mathcal P_T)$. Retain the terms with $d\le M/w_0^g$. For each prime $p$ of $c$, if the product preceding it is $d'$, then
+\begin{equation}\label{eq:delete}
+ p^g\le w^g d d'\le y'Md' .
+\end{equation}
+Hence provided $M$ itself qualifies, $Mc$ belongs to the corresponding comparison set. Apply \eqref{eq:delete} to the last prime and use $c\le x^{1.08s}$ to obtain \eqref{eq:cs}. The lower bound follows from $c>U_1/\mathcal P_T$, since $T$ is fixed.
+
+Both cases require $T\ge\max(2,|h|,\ell_1)$. When repetition is allowed, take additionally $M=\ell_1^j\ge w_0^g\mathcal P_T$, so all terms are retained. In the squarefree case take $M=\prod_{\ell_i\le T}\ell_i$; by \eqref{eq:ystart} each prime qualifies. Both choices ensure the required parity and coprimality.
+
+To estimate the loss in the latter choice, fix $d\mid\mathcal P_T$. Using $v/d\in\B_{a,wd^a}$, divide $[U_1/d,U_2/d]$ into dyadic intervals and apply \eqref{eq:SW}. The part of \eqref{eq:sumv} with $d\mid v$ is at most
+\[
+ \ll_{a,s}\frac{(1+\log d)^\lambda}{d}\,\ell(\log w/\ell)^\lambda .
+\]
+For any fixed $T$, provided we first impose $\log\mathcal P_T\le0.01s\ell$, the implied constant is independent of $T,d,y$. Thus relative to \eqref{eq:sumv}, the discarded part is at most
+\[
+ \ll_{a,s,w_0} 2^{\pi(T)}(1+\log\mathcal P_T)^\lambda/M=o(1)\qquad(T\to\infty),
+\]
+where $\log M\sim T$. First choose $T$ so that the loss is less than one half, then fix $M$ and a sufficiently large threshold for $X$. Each $c$ corresponds to at most $2^{\pi(T)}$ integers $v$, and $1/c\ge1/v$; hence for distinct $c$ we obtain \eqref{eq:mass}.
+\end{proof}
+
+Fix $r>1.09/(g+1)$ and take a common cutoff $z=x^{rs}$. From \eqref{eq:cs}, $\pmax(c)\le z$. Consequently,
+\begin{equation}\label{eq:H}
+ \HH=\sum_{c\in\C}\frac{V(z)W(c)}c\gg (\log y/L)^\lambda .
+\end{equation}
+More importantly, if $b=cm$ and $\pmin(m)>z$, then $c$ is exactly the product, counted with multiplicity, of all prime factors of $b$ not exceeding $z$. This gives uniqueness of the decomposition, a separate issue from the bounded multiplicity when deleting fixed small factors in \eqref{eq:sumv}.
+
+\section{A factorization lemma retaining shifted primes}\label{sec:transfer}
+The integer variable in this section and the next is $b\in I_x$, and we test $Mb+h$. This handles fixed multipliers and shifts simultaneously. Fix $(M,h)=1$, $M\ge1$ with $M,h$ of opposite parity. Given $0<\delta\le0.0003$ and a family of distinct odd squarefree integers $c\in\C$, assume $(c,Mh)=1$ and associate to each $c$ a real number $z_c$ satisfying
+\begin{equation}\label{eq:cond}
+ c\le x^{1.3\delta},\qquad \pmax(c)\le z_c,\qquad
+ \e^{\sqrt\ell}\le z_c\le x^{0.44\delta}.
+\end{equation}
+Each $b\le x$ has at most $R_*$ representations $b=cm$ with $\pmin(m)>z_c$, where $R_*$ is a fixed constant. Suppose that
+\[
+ \HH=\sum_{c\in\C}V(z_c)W(c)/c\ge\ell^{-J}
+\]
+where $J>0$ is fixed. We allow $\C,z_c$ to vary with $x$. The implied constants below may depend on $A,B,M,h,\delta,J,R_*$, but not on the specific choice of $\C,z_c$. Set
+\[
+ \Q=\{q\in\PP:x^{0.46\delta}<q\le x^{0.46005\delta}\},\quad
+ k=\left\lceil\frac{0.596}{0.46\delta}\right\rceil,\quad H_{\Q}=\sum_{q\in\Q}1/q .
+\]
+By the prime number theorem, $H_{\Q}\to\log(0.46005/0.46)>0$. Although $k$ may be very large, it is fixed before taking the limit. For $\vec q\in\Q^k$ write $Q(\vec q)=\prod_iq_i$. A record consists of $c,\vec q,b'$ satisfying
+\begin{equation}\label{eq:record}
+ a_*=cQ(\vec q),\qquad b=a_*b'\in I_x,\qquad
+ \pmin(b')>z_c,\qquad Mb+h\in\PP .
+\end{equation}
+The tuple is ordered, and repetition is initially permitted. We use the same reference quantity
+\begin{equation}\label{eq:den}
+ \mathcal M=(B-A)\frac{x}{\ell}H_{\Q}^{\,k}\HH W(|Mh|)
+\end{equation}
+to measure both the lower sieve and the part to be subtracted.
+
+\begin{prop}\label{prop:transfer}
+Under the above assumptions, for sufficiently large $x$, the number of records satisfying \eqref{eq:record}, $\mu^2(b)=1$, and $\pmax(b)\le x^{0.33}$ exceeds $0.046\mathcal M$. The number of distinct $b$ among them is $\gg x\HH/\ell$.
+\end{prop}
+
+\subsection{Combining small moduli and triply well-factorable weights}
+Call $\Lambda$ a triply well-factorable weight of level $D$ if for every real factorization $D=D_1D_2D_3,\ D_i\ge1$, we have $\Lambda=\gamma_1*\gamma_2*\gamma_3$, where $*$ denotes Dirichlet convolution, $|\gamma_i|\le1$, and each factor is supported on $[1,D_i]$. The external input is Maynard \cite[Definition 2 and Theorem 1.1]{Maynard}. For a fixed nonzero integer $h$ and any fixed $\varepsilon,H>0$, if $D\le t^{3/5-\varepsilon}$, then
+\begin{equation}\label{eq:may}
+ \sum_{\substack{d\le D\\(d,h)=1}}\Lambda(d)
+       \left(\pi(t;d,h)-\frac{\pi(t)}{\ph(d)}\right)
+ \ll_{h,H,\varepsilon} t(\log t)^{-H}.
+\end{equation}
+Here $\pi(t;d,h)$ counts $p\le t,\ p\equiv h\pmod d$, and $\pi(t)$ also includes the right endpoint. For the strict endpoint convention on page 1 of \cite{Maynard}, replace $t$ by $\lfloor t\rfloor+1/2$ and halve $\varepsilon$ if necessary. Equation \eqref{eq:may} estimates only the absolute value of the entire weighted sum.
+
+Write $\Pi$ for the number of primes in $(MAx+h,MBx+h]$, and $\pi_I(l)$ for the number among them with $p\equiv h\pmod l$. For $m_0=M$, and also $m_0=2M$ when $M$ is even, take
+\[
+ E_{m_0}(c,d)=\sum_{\vec q\in\Q^k}
+ \left(\pi_I(m_0cdQ(\vec q))-\frac{\Pi}{\ph(m_0cdQ(\vec q))}\right).
+\]
+Here $d$ ranges over all odd squarefree integers with $(d,h)=1,\ \pmax(d)\le z_c,\ d\le(z_c+1)^4$, including $d=1$. For any fixed $H>0$,
+\begin{equation}\label{eq:cd}
+ \sum_c\sum_d |E_{m_0}(c,d)|\ll_H x\ell^{-H}.
+\end{equation}
+
+To prove this, first sum over all $\vec q$, and then choose a phase $\epsilon_{c,d}$ for each pair $(c,d)$ so that $\epsilon_{c,d}E_{m_0}(c,d)=|E_{m_0}(c,d)|$. The coefficient of the small block $u=m_0cd$,
+$\rho(u)=\sum_{m_0cd=u}\epsilon_{c,d}$, satisfies $|\rho(u)|\le\tau(u)$. We do not require $(c,d)=1$. For sufficiently large $x$, every prime factor of the small block is smaller than $\min\Q$, so $u$ can be uniquely recovered from $l=uQ(\vec q)$. The convolution coefficient of any $j$ appended primes is at most $j!$.
+
+On the logarithmic scale to base $x$, the upper bound for $u$ is $(1.3+4\cdot0.44)\delta+o(1)\le0.000918+o(1)$. The upper bound on each prime block is $0.46005\delta$, and
+\[
+ k\cdot0.46005\delta
+ \le(0.596+0.46\delta)\frac{0.46005}{0.46}<0.59621.
+\]
+Hence $l<x^{0.599}$. Choosing phases for $(c,d)$ does not change the coefficient of the prime block, as the range of $d$ depends only on $c$. For any $m>0$, first discard terms with $\tau(u)>\ell^m$. Using $\pi_I(l)+\Pi/\ph(l)\ll_M x\tau(l)/l$, the loss is at most
+\[
+ \ll_M x k!\ell^{-m}\sum_{l\le x^{0.599}}\frac{\tau(l)^3}{l}
+ \ll_{M,k} x\ell^{8-m}.
+\]
+Take $m>H+9$. The remaining modulus weight is the convolution of the truncated $\rho$ with $k$ copies of $\ind_{\Q}$.
+
+Given $D_1D_2D_3=x^{0.599}$, since $\max_i\log_x D_i\ge0.599/3>0.000918$, put the entire small block into the largest capacity, then pack the prime blocks successively according to their common upper bound. If the current capacity is insufficient, move to the next group. At most two unused capacities are each less than $0.46005\delta$. Even counting these losses, the required total exponent is at most
+\[
+ 3.06\delta+(0.596+0.46\delta)\frac{0.46005}{0.46}
+       +2\cdot0.46005\delta+o(1)<0.597397
+\]
+for sufficiently large $x$. Normalize each group by the factorial of its number of prime factors; divide the group containing the small block additionally by $\ell^m$. The product of the three denominators is at most $\ell^m k!$. Put any remaining scaling into one group, using the convolution identity for an empty group. Thus the same total weight divided by $\ell^m k!$ satisfies any prescribed three-factor decomposition. Only the upper bounds were used, so the grouping is independent of the specific tuple. Both endpoints of the prime interval are $\asymp x$, $x^{0.599}$ is smaller than the $0.5995$-th power of either endpoint, and every modulus is coprime to $h$. Apply \eqref{eq:may} separately with logarithmic precision $H+m+2$ to offset the normalization loss, obtaining \eqref{eq:cd}.
+
+\subsection{The linear lower-bound sieve and local densities}
+Fix $c$. Let $\vec q$ and the primes $p$ being counted generate a multiset of positive integers $b'=(p-h)/(McQ(\vec q))$, retaining only integers with $b'$ odd. If $M$ is odd, then $h$ is even and oddness is automatic. If $M$ is even, subtract the count modulo $2McdQ(\vec q)$ from the count modulo $McdQ(\vec q)$. Since $\ph(2M)=2\ph(M)$, this operation halves the main term. An odd prime dividing $h$ cannot divide $b'$, for then $p$ would be a prime factor of $h$.
+
+The count subject to $d\mid b'$ has main term $X_c\nu_c(d)$, where
+\begin{align*}
+ X_c&=\frac{\Pi}{2^{\ind_{2\mid M}}\ph(M)\ph(c)}
+           \sum_{\vec q\in\Q^k}\frac1{\ph(Q(\vec q))},\\
+ \nu_c(p)&=
+ \begin{cases}
+ 0,&p\mid h,\\
+ 1/p,&p\mid Mc,\\
+ 1/(p-1),&p\nmid Mch
+ \end{cases}\qquad (2<p\le z_c).
+\end{align*}
+Set $\nu_c(2)=0$ and extend multiplicatively to squarefree integers. If $p\mid Mc$, multiplication by another factor $p$ multiplies the totient of the modulus by $p$, covering the case where $c,d$ are not coprime. Extend the density to larger primes by the same rule, solely as an auxiliary function for the sieve dimension condition. Aside from fixed primes, $\nu_c(p)=1/p+O(p^{-2})$. Hence uniformly for $2\le w\le z$,
+\[
+ \prod_{w\le p<z,\ p>2}(1-\nu_c(p))^{-1}
+   =\frac{\log z}{\log w}\left(1+O_{M,h}(1/\log w)\right).
+\]
+We use the definition of $V(w)/V(z)$ on pages 7--8 of \cite{LiSieve}, namely the reciprocal product above. The product in the middle of equation (2.3) in that paper is missing the reciprocal.
+Use Iwaniec's lower-bound linear sieve, as in \cite[Theorem 2.10 and equations (2.3)--(2.5)]{LiSieve}. Specifically, let $z_c^+=\lfloor z_c\rfloor+1/2$, fix $D_0>1$, and take level $(z_c^+)^{D_0}$. After sifting the odd primes $p<z_c^+$, the lower-bound main term is the actual set size multiplied by
+$\prod_{2<p\le z_c}(1-\nu_c(p))(f(D_0)+O(\varepsilon))$, and the error is controlled by a constant $O_\varepsilon(1)$ times the sum of absolute errors for squarefree moduli formed from sifting primes and within the level. Specifically, take $D=(z_c^+)^{D_0}$. By equation (2.4) of that paper, the error weight splits into at most $\exp(\varepsilon^{-3})$ well-factorable weights of level $D$. For each take the decomposition $D=D\cdot1$ to see that each term has modulus at most 1 and is supported on $d\le D$. The precision $\varepsilon$ is fixed first, and the constant in the main term's $O(\varepsilon)$ is uniform in $c$. If the theorem is stated for sets, make copies distinct by adding suitable multiples of the full product of the sifting primes to each, leaving all relevant divisibility indicators unchanged.
+
+Take $D_0=4$. For a squarefree integer $d$ composed of primes $2<p\le z_c$, let $T_c(d)$ be the number of elements of the above multiset with $d\mid b'$, and let $E_c(d)=T_c(d)-X_c\nu_c(d)$. If $(d,h)>1$, then $E_c(d)=0$. For other $d$, $E_c(d)$ equals $E_M(c,d)$, with $E_{2M}(c,d)$ subtracted if $M$ is even. The error term in the original sieve theorem is
+\[
+ T_c(d)-T_c(1)\nu_c(d)=E_c(d)-\nu_c(d)E_c(1).
+\]
+Replacing the actual size by $X_c$ thus costs, in the main and error terms combined, at most an additional
+\[
+ \ll_\varepsilon |E_c(1)|\left(1+\prod_{2<p\le z_c}(1+\nu_c(p))\right)
+ \ll_{\varepsilon,M,h}\ell\,|E_c(1)|.
+\]
+The last step uses Mertens' theorem. After summing over $c$, all errors are controlled by \eqref{eq:cd}. The linear sieve functions satisfy
+\begin{equation}\label{eq:sieve}
+ \begin{aligned}
+ &tF(t)=2\e^\gamma\ (1\le t\le3),\qquad tf(t)=0\ (1\le t\le2),\\
+ &(tF(t))'=f(t-1)\ (t>3),\qquad (tf(t))'=F(t-1)\ (t>2),
+ \end{aligned}
+\end{equation}
+Hence $f(4)=\e^\gamma\log3/2$.
+
+Comparing odd primes individually gives the exact identity
+\begin{equation}\label{eq:local}
+ \frac{M}{2^{\ind_{2\mid M}}\ph(M)\ph(c)}
+       \prod_{2<p\le z_c}(1-\nu_c(p))
+   =W(|Mh|)\frac{V(z_c)W(c)}c.
+\end{equation}
+Indeed, at $p\mid M$, the local factor of $M/\ph(M)$ cancels $1-1/p$. At $p\mid h$ there is no forbidden root. At $p\mid c$ there is the same cancellation relative to $1/c$. All three classes contribute the extra factor $(p-1)/(p-2)$ relative to $V$, while the factor at $2$ has already cancelled. Every prime factor of the fixed $Mh$ eventually lies within the sieve cutoff.
+
+Even with repetition in $\vec q$, $Q(\vec q)/\ph(Q(\vec q))=1+O_k(x^{-0.46\delta})$. From $\Pi\sim M(B-A)x/\ell$, $H_{\Q}\gg1$, and $\HH\ge\ell^{-J}$, we obtain $\mathcal M\gg x\ell^{-J-1}$. In \eqref{eq:cd}, take $H>J+3$, first let $x\to\infty$, then let $\varepsilon\downarrow0$, giving
+\begin{equation}\label{eq:good}
+ \liminf_{x\to\infty}\frac{\#\{\text{records satisfying \eqref{eq:record}}\}}{\mathcal M}
+ \ge f(4).
+\end{equation}
+This is a conclusion summed over all $c$; no prime lower bound for each individual $c$ is required.
+
+\section{Reverse upper-bound sieving and the positive remainder}\label{sec:reverse}
+By \eqref{eq:cond} and the choice of $k$, $x^{0.596}\le a_*\le x^{0.59661}$, hence $b'\le x^{0.404}$. If $\pmax(b)>x^{0.33}$, then $b'=rp$, where $p>x^{0.33}$ is the unique prime factor that large, $r\le x^{0.074}$ and $\pmin(r)>z_c$. Temporarily remove the requirement that $Mb+h$ be prime, and let $A_*(b)$ denote the number of records satisfying this decomposition and $b\in I_x$. For each $b$ there are at most $R_*$ choices of $c$ and at most $\lfloor1/(0.46\delta)\rfloor^k$ choices of the specified ordered primes, after which $p,r$ are determined. Thus $A_*$ is uniformly bounded.
+
+\subsection{Weighted average distribution}
+\begin{lem}\label{lem:dist}
+For $d\ge1$ and a unit class $u\bmod d$, define
+\[
+ \Delta(d,u)=\sum_{b\equiv u\bmod d}A_*(b)
+              -\frac1{\ph(d)}\sum_{(b,d)=1}A_*(b).
+\]
+For any fixed $H>0$ and integer $j\ge0$,
+\begin{equation}\label{eq:dist}
+ \sum_{d\le x^{0.495}}\tau(d)^j\max_{(u,d)=1}|\Delta(d,u)|
+       \ll_{H,j} x\ell^{-H}.
+\end{equation}
+\end{lem}
+\begin{proof}
+Write $b=mp$, $m=cQ(\vec q)r\le x$. Assign to $m$ a coefficient counting all representations satisfying the above conditions on $c,\vec q,r$, but not the restriction $mp\in I_x$. Applying the $R_*$ assumption to $m$ itself shows that this coefficient is bounded as well. The only conditions on $p$ are $p>x^{0.33},\ mp\in I_x$. Divide into dyadic blocks $m\sim M_1,\ p\sim N$, where $n\sim U$ means $U<n\le2U$. Nonempty blocks satisfy $M_1N\asymp x$, $x^{0.33}/2\le N\le x^{0.404}$.
+
+First take $j=0$. Character orthogonality subtracts the principal character. Each remaining character is induced from a primitive character of modulus $t>1$; write $d=tw$, without requiring $(t,w)=1$. After taking absolute values, the residue class coefficient has modulus 1. Put the additional condition $(mp,w)=1$ into the two sequences separately, and note $1/\ph(tw)\le1/(\ph(t)\ph(w))$. When $t\le\ell^{J_1}$, apply the character form of the Siegel--Walfisz theorem \cite[page 2, Theorem variant]{Vaughan} to the prime interval associated with each $m$. Both endpoints are of the same order as $N$, and $\log N\asymp\ell$, so the exponent in that theorem can be taken to be $J_1+1$. Removing prime powers, applying partial summation, and taking the difference at the two endpoints gives $O_{J_1,K}(N\ell^{-K})$. Removing the primes dividing $w$ costs at most an additional $O(\ell)$. Each $t$ has at most $\ph(t)$ characters, and $\sum_{w\le x}1/\ph(w)\ll\ell$, so after choosing $J_1$ we may take $K$ sufficiently large.
+
+For the remaining $t\sim T$, fix $w$ and expand the indicator of the integer interval associated with $m$ in a finite Fourier series modulo $H_1$, where $4N+4<H_1\asymp N$. A geometric sum gives the following uniform bound on the $j'$-th normalized coefficient:
+$O((1+\min(j',H_1-j'))^{-1})$. Extract this bound and absorb the remaining bounded factor into the coefficient of $m$, while the prime sequence is multiplied only by $\e^{2\pi i j'p/H_1}$. The total frequency cost is $O(\ell)$. Once the frequency is fixed, neither sequence depends on $t$. Use the multiplicative large sieve \cite[Theorem 3, equation (1)]{Ked}
+\[
+ \sum_{t\le2T}\frac{t}{\ph(t)}\sum_{\chi\bmod t}^{*}
+ \left|\sum_{n\le U}\alpha_n\chi(n)\right|^2
+ \ll (U+T^2)\sum_{n\le U}|\alpha_n|^2
+\]
+and Cauchy's inequality, with the star restricting to primitive characters. Since $1/t\ll1/T$, aside from logarithmic factors from the frequencies and summing over $w$, each block contributes at most
+\[
+ \ll \frac{\sqrt{M_1N(M_1+T^2)(N+T^2)}}{T}
+ \ll \frac xT+\frac{x}{\sqrt{M_1}}+\frac{x}{\sqrt N}+\sqrt x\,T .
+\]
+Because $\ell^{J_1}/2<T\le x^{0.495}$, it suffices to choose $J_1$ sufficiently large after summing over the blocks. The sum over $w$ follows by expanding $w/\ph(w)=\sum_{l\mid w}\mu^2(l)/\ph(l)$.
+
+Finally set $E_d=\max_{(u,d)=1}|\Delta(d,u)|$. Since $A_*(b)$ is bounded, $E_d\ll x\tau(d)/d$, so
+\[
+ \left(\sum_d\tau(d)^jE_d\right)^2
+ \le\left(\sum_d E_d\right)\left(\sum_d\tau(d)^{2j}E_d\right).
+\]
+The second factor is $\ll x\ell^{O_j(1)}$; increasing the logarithmic precision in the first factor gives \eqref{eq:dist}.
+\end{proof}
+
+\subsection{The multiplicative main term after presieving}
+For common use below, assume that for $d\le x^{\eta_1}$ and $(d,Mh)=1$, the weighted bound \eqref{eq:dist} holds for $u=-h\overline M\bmod d$; only this unit class is needed. Fix $0<\eta_0<\eta_1<1$. In the basic version take
+$\eta_1=0.495,\ \eta_0=0.49$. Let $Z=\exp(\ell^{1/4})$ and put
+\[
+ W_Z(b)=\prod_{\substack{2<p\le Z\\p\mid b}}\frac{p-1}{p-2}.
+\]
+First sift out all prime factors of $Mb+h$ not exceeding $Z$. Since $(c,Mh)=1$ and all factors other than $c$ have prime factors exceeding $z_c>|2Mh|$, every counted $b$ is odd and satisfies $(b,Mh)=1$. Hence $2$ and the primes dividing $Mh$ have no forbidden roots. For squarefree $d\le x^{\eta_0}$, let $S_d$ denote the weighted count after presieving with $d\mid Mb+h$. Then
+\begin{align}
+ S_d&=X_*\nu(d)+r_d,\qquad
+ X_*=W(|Mh|)V(Z)\sum_b A_*(b)W_Z(b),\label{eq:pre}\\
+ \nu(d)&=\ind_{\pmin(d)>Z}/\ph(d),\qquad
+ \sum_{d\le x^{\eta_0}}\mu^2(d)\tau(d)^4|r_d|\ll_H x\ell^{-H} .\notag
+\end{align}
+
+If $d$ has a small prime factor, both counting terms are zero. For other $d$, apply Bonferroni inclusion--exclusion to the forbidden roots for $p\le Z,\ p\nmid 2Mh$, truncating at two consecutive orders near $K_0=\lceil C_H\log\ell\rceil$. The small-prime part $e\le Z^{K_0+1}=x^{o(1)}$, and $ed\le x^{\eta_1}$. We can recover $e,d$ uniquely from $ed$, and $\tau(d)^4\le\tau(ed)^4$, so the total errors at both orders are controlled by the weighted distribution estimate. Note that $(ed,Mh)=1$, and each exact count uses the class $-h\overline M\bmod ed$. For a fixed $b$ each small prime in the main term has forbidden-root density $\ind_{p\nmid b}/(p-1)$. The difference between the two consecutive truncated main terms is at most
+\[
+ \frac{1}{\ph(d)}\frac{(O(\log\ell))^{K_0}}{K_0!}.
+\]
+By the Euler product bound $\sum_{d\le x}\mu^2(d)\tau(d)^4/\ph(d)\ll\ell^{16}$, choosing $C_H$ sufficiently large recovers the complete product. The remaining large-modulus main term is
+\[
+ W(|Mh|)V(Z)\sum_b A_*(b)W_Z(b)\frac{\ind_{(b,d)=1}}{\ph(d)}.
+\]
+The small-prime product is at most 1. Removing the coprimality requirement for the large modulus incurs, for each $b$, a weighted cost at most
+\[
+ \ll \ell^{16}\sum_{\substack{p\mid b\\p>Z}}\frac{16}{p-1}
+ \ll \ell^{17}/Z .
+\]
+This proves \eqref{eq:pre}. Moreover, all inserted primes and all factors of $b'$ lie above $Z$. Thus record by record $W_Z(b)=W_Z(c)\le W(c)$.
+
+\subsection{Reverse square upper-bound sieve}
+Take $Y=x^{\eta_0/2}$ and use only primes $p>Z$ in \eqref{eq:sq}, with $\nu(p)=1/(p-1)$, $b(p)=1/(p-2)$; here $b(p)$ denotes only the auxiliary function in that identity. Among the presieved objects, a prime $Mb+h$ is greater than $Y$, so
+$\big(\sum_{d\le Y,\ d\mid Mb+h}\xi_d\big)^2$ bounds its primality indicator above. Since $|\xi_d|\le\tau(d)$, the coefficient for each least common multiple $l$ is at most $3^{\omega(l)}\tau(l)^2\le\tau(l)^4$, exactly covered by \eqref{eq:pre}.
+
+We need $G(Y)\ge(1-o(1))R(Z)\log Y$. First bound by replacing $b(d)$ with $1/d$, temporarily without requiring squarefreeness. For $Y^{\ell^{-1/4}}\le U\le Y$, truncate inclusion--exclusion at two consecutive orders $K_1\asymp C\log\ell$ to count $\pmin(d)>Z,\ d\le U$. The tail of the main term is controlled by $(\sum_{p\le Z}1/p)^{K_1}/K_1!$; choose $C$ to make this $\ll\ell^{-10}$. The rounding error is $\le Z^{K_1+1}=o(U\ell^{-10})$, since $\log U\gg\ell^{3/4}$. Thus the count is $UR(Z)+O(U\ell^{-10})$. Partial summation shows that the harmonic sum in this range is $(1+o(1))R(Z)\log Y$. Repeated large prime factors cost at most $(1+\log Y)\sum_{p>Z}p^{-2}\ll(1+\log Y)/Z$.
+
+Substituting \eqref{eq:sq}, \eqref{eq:pre}, and \eqref{eq:Ctwo}, let $N_{\rm bad}$ be the number of bad records still satisfying primality of $Mb+h$. We obtain
+\begin{equation}\label{eq:bad}
+ N_{\rm bad}\le (1+o(1))\frac{2C_2 W(|Mh|)}{(\eta_0/2)\ell}
+       \sum_b A_*(b)W_Z(b)+O_H(x\ell^{-H}).
+\end{equation}
+Here the same factor $W(|Mh|)$ as in \eqref{eq:local} appears. The product $R$ includes 2 but $V$ does not, explaining the factor 2 in \eqref{eq:bad}.
+
+\subsection{The harmonic sum of rough cofactors}
+\begin{lem}\label{lem:rough}
+For fixed $K>2$ and sufficiently large $z$,
+\[
+ \sum_{\substack{m\le z^K\\\pmax(m)\le z}}\frac1m
+ \ge\frac{1-\e^{2-K}}{R(z)}.
+\]
+Consequently for any $H'\ge1$,
+\begin{equation}\label{eq:rough}
+ \sum_{\substack{r\le H'\\\pmin(r)>z}}\frac1r
+ \le\frac{R(z)}{1-\e^{2-K}}(1+\log H'+K\log z).
+\end{equation}
+\end{lem}
+\begin{proof}
+Assign mass $R(z)/m$ to each $z$-smooth integer $m$. This is a probability distribution. Taking $\kappa=1/\log z$, the Euler product gives
+\[
+ \log\E m^\kappa
+ =\sum_{p\le z}\frac{p^\kappa-1}{p}+o(1)
+ \le\frac{\e-1}{\log z}\sum_{p\le z}\frac{\log p}p+o(1)<2 .
+\]
+For $\kappa\le1/4$, the higher-order terms are dominated prime by prime by $O(p^{-3/2})$ and tend pointwise to zero. The first term uses the secant-line bound for the exponential function on $[0,1]$. Markov's inequality proves the first formula. For the second, multiply the left-hand side by the smooth harmonic sum of the first formula. Each $mr$ decomposes uniquely into smooth and rough parts, so the product is at most $1+\log(H'z^K)$, including $r=1$.
+\end{proof}
+
+\subsection{Completion of Proposition \ref{prop:transfer}}
+Fix $c,\vec q,r$. The large prime factor $p$ belongs to
+$(Ax/(a_*r),Bx/(a_*r)]\cap(x^{0.33},\infty)$. If the intersection is nonempty, the right endpoint of the original proportional interval is greater than $x^{0.33}$. Applying the prime number theorem only to the original interval gives the uniform upper bound
+$(1+o(1))(B-A)x/(0.33a_*r\ell)$. Take $H'=x^{0.074}$, $z=z_c$, and $K=8$ in \eqref{eq:rough}. Since $8\log z_c/\ell\le0.001056$,
+\[
+ \sum_b A_*(b)W_Z(b)
+ \le (1+o(1))\frac{(B-A)x H_{\Q}^k}{0.33}
+       \frac{0.074+0.001056}{1-\e^{-6}}\sum_c\frac{R(z_c)W(c)}{c}.
+\]
+Combine with \eqref{eq:bad}, use $2C_2R(z_c)=(1+o(1))V(z_c)$ for each $c$, and divide by \eqref{eq:den} to obtain
+\begin{equation}\label{eq:margin}
+ \limsup_{x\to\infty}\frac{N_{\rm bad}}{\mathcal M}
+ \le\frac{0.075056}{0.245\cdot0.33\cdot0.9975}
+ <0.930663084 .
+\end{equation}
+Here $\e^{-6}<0.0025$ can be verified from the first 17 terms of the exponential series. We now give a rational lower bound for $f(4)$. Write $H_n=\sum_{j\le n}1/j$. Using the strict trapezoidal upper bound for $1/t$ on each unit interval and summing gives $\gamma>H_n-\log n-1/(2n)$. By the geometric series,
+\[
+ \log2\le2\sum_{j=0}^{11}\frac{3^{-(2j+1)}}{2j+1}
+       +\frac{2\cdot3^{-25}}{25(1-1/9)} .
+\]
+Hence $\gamma>H_{1024}-10\log2-1/2048>0.5772155$. By \eqref{eq:sieve},
+\[
+ f(4)>
+ \left(\sum_{j=0}^{12}\frac{0.5772155^j}{j!}\right)
+ \left(\sum_{j=0}^{15}\frac{2^{-(2j+1)}}{2j+1}\right)
+ >0.97835386 .
+\]
+Thus subtracting \eqref{eq:margin} from \eqref{eq:good}, the lower limit of the proportion is greater than $0.04769077$.
+
+If $b$ is not squarefree, because $c$ is squarefree there must be a prime $p>\e^{\sqrt\ell}$ such that $p^2\mid b$. There are at most $O(x\e^{-\sqrt\ell})$ such $b$. Each $b$ has at most $R_*\lfloor1/(0.46\delta)\rfloor^k$ records, so discarding these records costs only $o(\mathcal M)$. For sufficiently large $x$, more than $0.046\mathcal M$ records remain. Only at the end do we divide by the above fixed multiplicity bound, proving Proposition \ref{prop:transfer}. This numerical proportion refers only to ordered records.
+
+\section{Completion of the basic theorem and intersections of sieve supports}\label{sec:finish}
+\subsection{Reinserting the new prime factors in ascending order}
+In Lemma \ref{lem:seed}, first fix a sufficiently small $s\in(0,10^{-4})$ and then choose
+\[
+ \frac{1.09}{g+1}<r<\frac{0.88}{g},\qquad \delta=2s/g,\qquad z_c=z=x^{rs}.
+\]
+Since $1\le g<67/33$, this interval is nonempty, $1.08s<1.3\delta$, and $rs<0.44\delta$. For sufficiently large $x$, $z\ge\e^{\sqrt\ell}$. By \eqref{eq:H} we may take $J=\lambda+1$, and $R_*=1$. Proposition \ref{prop:transfer} provides
+\[
+ \gg x\HH/\ell\gg (X/L)(\log y/L)^\lambda
+\]
+distinct odd squarefree integers $b=a_*b'\in I_x$ such that $Mb+h$ is prime and $\pmax(b)\le x^{0.33}$.
+
+Check every new prime factor after $c$, denoting it by $t$. If $t\le x^{0.46005\delta}$, then $t^g\le x^{0.9201s}<c$. If $t$ is larger and is not the last factor, all factors of $a_*$ precede $t$, and both $t$ and at least one larger factor occur in $b'$, so
+\[
+ t^g\le (b')^{g/2}\le x^{0.404g/2}<x^{0.596}\le a_* .
+\]
+If $t$ is the last factor, then $t^{g+1}\le x^{0.33(g+1)}=o(x)<b$, i.e. $t^g<b/t$. These three checks allow the small factors of $b'$ to be interleaved with the specified $q_i$. Thus each has $t^g$ no greater than the preceding product, and both thresholds are satisfied. After multiplying back by $M$, $n=Mb\in I_X$; since $M$ is fixed, $\pmax(n)\le X^{0.33}$. The integers $M$ and $b$ are coprime, so the squarefree version also holds, and all such $n$ are composite. This proves Theorem \ref{thm:general}.
+
+\subsection{Exact starting points for double density and multiplicities}
+Take $g=2,h=2$. In the nonsquarefree case $\ell_1=3$, and the starting point for the lower squarefree comparison set is $y_{\rm L}=5$. Indeed, the first three terms in \eqref{eq:ystart} are $3,5,49/15$. Starting with the third term, the ratio of $\ell_{i+1}^2/P_i$ to $\ell_i^2/P_{i-1}$ is less than $4/\ell_i$, by Bertrand's theorem. Combining with \eqref{eq:sand} gives the two order-of-magnitude estimates.
+
+We must also check necessity in $D_{2,y}$ itself. A large $n$ with $n+2$ prime must be odd. If $y<3$, a large odd integer cannot be singly dense. If $3\le y<5$, every singly dense divisor greater than 1 contains 3. If $n>3$ and $3\Vert n$, the next qualifying factor after 3 is at least 15, contradicting the consecutive-ratio restriction. Hence $9\mid n$. Similarly, if $5\le y<7$ and $n>5$ is an odd squarefree integer with $n\in D_{2,y}$, necessarily $15\mid n$. Otherwise at most one of the primes $3,5$, say $p$, can serve as the least prime factor, and the next qualifying factor is at least $7p$. Neither right endpoint can be included, as shown by $n=15,y=5$ and $n=21,y=7$, respectively, with shifts $17,23$.
+
+To ensure that $3$ occurs exactly twice, take in the deletion-and-append construction of Lemma \ref{lem:seed}
+\[
+ M=9\prod_{5\le p\le T}p .
+\]
+In $\B^*_{1/2,3}$, both factors of 3 are permitted, then $25\le3\cdot9,\ 49\le3\cdot9\cdot5$. For subsequent adjacent positions the ratio of $p^2/d_{\rm prev}$ is smaller than $4/p$, so $M$ qualifies. Since $\log M\sim T$, the same loss estimate still holds. In Proposition \ref{prop:transfer}, removal of square factors concerns $b$ before multiplying back by $M$. All its prime factors are greater than $T$, hence $n=9m$ with $(m,6)=1,\ \mu^2(m)=1$. This proves every assertion of Theorem \ref{thm:main}. The same local argument applies to $h=-2$. For an arbitrary fixed nonzero $h$, the two comparison sets also yield an ordinary version of $D_{2,y}$ starting at $\ell_1$ and a sufficient squarefree range starting at $y_{\rm L}$.
+
+\subsection{Intersections of the supports of the upper and lower sieves}
+Set $F_g(1)=1$, and for $n>1$ let $F_g(n)=\max_{d\mid n,\ d>1}d\,\pmin(d)^g$. For each fixed least prime factor, the largest corresponding divisor is the complete suffix beginning at its first occurrence, so
+\begin{equation}\label{eq:fg}
+ F_g(n)/n=\max_i p_i^g/d_{i-1}.
+\end{equation}
+For squarefree $n$, $F_g(n)\le X$ means exactly that, in decreasing order, the preceding product at each position multiplied by the power $g+1$ of the prime at that position does not exceed $X$. Equivalently, this is the intersection of the supports of the upper and lower $\beta$ sieves with nonstrict endpoint conventions, the sieve parameter here being $g$. For the corresponding counting of ordinary integers see \cite[equation (5) and Theorem 5]{SW}.
+
+\begin{cor}\label{cor:fg}
+Take the parameters of Theorem \ref{thm:general}. Uniformly for $1\le Y\le X$, we have the following estimate, with implied constants depending only on $g,h,\beta$.
+\[
+ \#\{n\le X:F_g(n)\le XY,\mu^2(n)=1,n+h\in\PP,\pmax(n)\le X^\beta\}
+ \asymp\frac XL\left(\frac{\log(2Y)}L\right)^\lambda .
+\]
+Either the squarefreeness condition or the largest-prime-factor condition, or both, can be removed.
+\end{cor}
+\begin{proof}
+Take a fixed $C>\max(2,y_{\rm U})$. Apply the squarefree lower bound for $\B_{1/g,w}$ to $X/(2C^g)<n\le X/C^g$, with $w=\min(X,CY^{1/g})$. By \eqref{eq:fg}, $F_g(n)\le w^g n\le XY$, and $\log w\asymp_{g,C}\log(2Y)$.
+
+For the upper bound first omit $n\le\sqrt X$. Divide the rest into $x_j/2<n\le x_j$, where $x_j=X/2^j$. Those satisfying the conditions belong to $\B_{1/g,w_j}$, where $w_j=\max(2,(2^{j+1}Y)^{1/g})$. When $w_j\le x_j$, use the upper bound of Section \ref{sec:up} without the largest-prime-factor restriction, thus avoiding reducing $X^\beta$ to $x_j^\beta$. When $w_j>x_j$, use the prime counting upper bound. Since $\log x_j\ge L/2$, both are at most
+$\ll (X2^{-j}/L)((\log(2Y)+j)/L)^\lambda$. Summing gives the result.
+\end{proof}
+
+\section{Two strengthened corollaries}\label{sec:improve}
+The following results are not used in the proofs of the first six sections. The prime distribution exponent $\sigma$ in each row controls the total sum with triply well-factorable weights. The reverse exponent $\eta$ controls the sum of absolute deviations, modulus by modulus, for the convolution of two sequences in a fixed residue class. All exponents are used only at fixed powers strictly below the stated levels.
+
+\begin{impcor}\label{cor:310}
+The exponent $0.33$ in Theorem \ref{thm:main} may be replaced by $0.310$, including both multiplicity restrictions. The distribution inputs used are Maynard \cite[Theorem 1.1]{Maynard} and Fouvry--Radziwi{\l}{\l} \cite[Corollary 1.1(i)]{FR}.
+\end{impcor}
+\begin{impcor}\label{cor:288}
+Using the two distribution estimates of Pascadi \cite[Theorem 1.3(i)]{PasP} and \cite[Corollary 1.4]{PasC}, the exponent $0.33$ in Theorem \ref{thm:main} may be replaced by $0.288$, including both multiplicity restrictions.
+\end{impcor}
+More generally, take
+\[
+ (\sigma,\eta)=(3/5,17/33)\quad\text{or}\quad(5/8,207/389).
+\]
+Theorem \ref{thm:general} and Corollary \ref{cor:fg} also hold under the following condition, with starting points still determined by the respective $g,h$.
+\begin{equation}\label{eq:range}
+ g\ge1,\qquad (1-\sigma)\e^{-\eta/2}<\beta<\min\{1/3,1/(g+1)\}.
+\end{equation}
+We prove these together below. Equation \eqref{eq:range} implies $\beta>0.28$ and $g<2.5$, because $\eta/2<0.27$ and $(3/8)\e^{-0.27}\ge (3/8)\sum_{j=0}^3(-0.27)^j/j!>2/7$.
+
+\subsection{Scope of the original theorems}
+The first type of input is \eqref{eq:may} with $3/5$ written as $\sigma$. The second row uses the triply well-factorable-weight form of \cite[Definition 1.1 and Theorem 1.3(i)]{PasP}.
+
+For the second type of input, let $m\sim M_1,\ n\sim N$, $M_1,N\ge2,\ Q\ge1$, and $M_1N/2\le X_1\le4M_1N$. The two sequences $\alpha_m,\beta_n$ are uniformly bounded, and the short sequence $\beta_n$ satisfies the Siegel--Walfisz condition. For a fixed nonzero integer $b_0$ and any $H>0$, the estimate used is
+\begin{equation}\label{eq:fr}
+ \sum_{\substack{d\sim Q\\(d,b_0)=1}}
+ \left|\sum_{\substack{m\sim M_1,\ n\sim N\\X_1<mn\le2X_1}}
+ \alpha_m\beta_n\left(\ind_{mn\equiv b_0\bmod d}
+       -\frac{\ind_{(mn,d)=1}}{\ph(d)}\right)\right|
+ \ll_H X_1(\log X_1)^{-H}.
+\end{equation}
+Both rows require $N\ge\exp((\log X_1)^\varepsilon)$ for some fixed $\varepsilon>0$. The remaining conditions are, respectively,
+\[
+\begin{array}{lll}
+ \text{\cite{FR}} & N\le X_1^{17/36-\varepsilon}Q^{-11/12},
+       & 1\le |b_0|\le X_1/12,\\
+ \text{\cite{PasC}} & Q\le X_1^{207/389-\varepsilon}N^{-468/389},
+       & 1\le |b_0|\le X_1^{175/389}.
+\end{array}
+\]
+The normalized bounded sequences satisfy the divisor bounds of the original theorems. The implied constants may also depend on $\varepsilon$, the coefficient bounds, and the constants in the short-sequence condition. The modulus range in \cite{FR} includes the left endpoint; retaining only $(Q,2Q]$ decreases the nonnegative sum. The deviation for modulus $d=1$ is identically zero.
+
+\subsection{Parameters and forward factorization}
+From \eqref{eq:range}, first choose
+\[
+ 0.59<t_0<\sigma,\qquad 0.48<\eta_0<\eta_1<\eta,\qquad
+ \frac2{\eta_0}\log\frac{1-t_0}{\beta}<1.
+\]
+Then take sufficiently large fixed lower-sieve parameter $D_0$, $K>2$, and sufficiently small $\zeta>0$, so that
+\begin{equation}\label{eq:strict}
+ \beta>K\zeta,\qquad
+ \frac{2}{\eta_0(1-\e^{2-K})}
+     \log\frac{1-t_0}{\beta-K\zeta}< f(D_0).
+\end{equation}
+Here $f(D_0)\ge1-4/D_0$ for $D_0\ge3$ suffices. To see this bound, in a one-dimensional sieve take density $1/p$ and use an interval of integers whose length is the product of all primes not exceeding the level. All relevant moduli divide the interval length, and the sifted proportion is exactly the local product. Fix the sieve parameter $t$, let the level tend to infinity and the precision tend to zero, and obtain $f(t)\le1\le F(t)$. By \eqref{eq:sieve}, $[t(F-f)]'=-(F-f)(t-1)$ holds for $t>3$, and $3(F(3)-f(3))<4$, giving the desired bound.
+
+Retain Lemma \ref{lem:seed} and \eqref{eq:H}, now taking
+\[
+ \frac{1.09}{g+1}<r<u<v<\frac1g,\quad
+ z=x^{rs},\quad
+ \Q=\{q\in\PP:x^{us}<q\le x^{vs}\},\quad
+ k=\lceil t_0/(us)\rceil .
+\]
+Make $v/u$ sufficiently close to 1, then fix $s>0$ sufficiently small. We may choose $\sigma_0<\sigma$ so that
+\begin{equation}\label{eq:capa}
+\begin{aligned}
+ &rs\le\zeta,\qquad (1.08+D_0u)s<\sigma_0/3,\\
+ &(1.08+D_0u)s+(t_0+us)v/u+2vs<\sigma_0 .
+\end{aligned}
+\end{equation}
+We may further require $vs+(11/12)\eta_1<17/36$ for the first-row distribution input, and $\eta_1+(468/389)vs<207/389$ for the second row. This is possible since $\eta_1<\eta$. All these conditions precede the choice of $X$.
+
+In Section \ref{sec:transfer}, replace the sieve cutoff by the common $z$, and the level by $(\lfloor z\rfloor+1/2)^{D_0}$. Write $t=\log a_*/\ell$. Then $t_0\le t\le1.08s+(t_0+us)v/u<\sigma$. The upper bound on the exponent of the small block $Mcd$ or $2Mcd$ is $(1.08+D_0u)s+o(1)$, so it fits in the largest group. The two unused capacities total less than $2vs$, so \eqref{eq:capa} gives triply well-factorable weights of level $x^{\sigma_0}$. At the new level extend the range in \eqref{eq:cd} to $d\le(z+1)^{D_0}$, and in its proof replace the overall modulus level $x^{0.599}$ throughout with $x^{\sigma_0}$. At both prime interval endpoints we may take the fixed exponent loss $(\sigma-\sigma_0)/2$. The truncation, phase selection and local-density calculation are unchanged. With \eqref{eq:den} defined using the new $\Q,k,\HH$, the right-hand side of \eqref{eq:good} becomes $f(D_0)$.
+
+\subsection{The short prime sequence in reverse distribution}
+If $\pmax(b)>x^\beta$, then, since $b'\le x^{1-t_0}<x^{2\beta}$, there is a unique $p>x^\beta$ in $b'=r'p$. Remove the primality requirement on $Mb+h$ and again write the representation count as $A_*(b)$. Extract $q_1$ from the first position of the ordered tuple, and write
+\[
+ Mb=m q_1,\qquad m=Mcq_2\cdots q_k r'p .
+\]
+The coefficient $\alpha_m$ counts all qualifying $(c,q_2,\ldots,q_k,r',p)$, including $\pmin(r')>z$ and $p>x^\beta$, but not the restriction $m q_1\in(MAx,MBx]$. Take $m\le Mx$. The small-prime-factor part of $m/M$ uniquely recovers $c$. The ordered choices of the remaining specified primes number at most $\lfloor1/(us)\rfloor^{k-1}$, and there are at most $1/\beta$ choices for $p$, after which $r'$ is determined. So $\alpha_m$ is bounded. Repeated primes are still allowed at this stage; extracting the fixed first position introduces no factor of $k$. Keep $M$ in $m$ so the required residue class is the fixed $b_0=-h$. After retaining only $(d,Mh)=1$ in the outer sum of \eqref{eq:fr}, $(Mb,d)=1$ in the main term is equivalent to $(b,d)=1$.
+
+Divide $m,q_1$ into dyadic blocks, retaining only those that can intersect the target interval, so $M_1N\asymp_{A,B,M}x$. For $Z_1=MBx,MAx$ separately use the exact identity
+\[
+ \ind_{m q_1\le Z_1}=
+ \sum_{j\ge0}\ind_{Z_1/2^{j+1}<m q_1\le Z_1/2^j},
+\]
+and subtract the two identities. Since $M_1N<m q_1\le4M_1N$, there are at most three nonempty terms per endpoint, and each $X_1=Z_1/2^{j+1}$ satisfies $M_1N/2\le X_1\le4M_1N$. The same decomposition applies to the main term; use the triangle inequality modulus by modulus. No boundary records are left over in this step.
+
+The short sequence is the prime indicator of the intersection of the specified interval and the dyadic block, extended by zero outside the interval. In checking the conditions in \cite[Definition 1]{FR} and \cite[Section 5.2]{PasC}, intersecting further with any $(Y,2Y]$ still gives an interval. If the modulus $l\le(\log Y)^{2H+4}$, use Siegel--Walfisz at both endpoints. Otherwise use $O(Y/l+1+Y/\ph(l))$ and $\ph(l)\gg\sqrt l$. The additional coprimality condition $(q_1,w)=1$ incurs a combined loss of at most $2\omega(w)$ in the two terms. Hence for unit classes the differences are all $O_H(\tau(w)Y(\log Y)^{-H})$, and the extra divisor function in both papers may be taken as $\tau_2$.
+
+Take $Q\le x^{\eta_1}$. Nonempty blocks have $x^{us}/2\le N\le x^{vs}$. By the selected strict inequalities, fix a small $\varepsilon>0$ such that both the corresponding short-sequence length condition and its lower bound hold. The fixed $-h$ satisfies the residue-class size conditions in both references. Apply \eqref{eq:fr} block by block, with arbitrary logarithmic precision to pay for the number of blocks. The result is the absolute sum of the individual deviations for $u=-h\overline M\bmod d$. For this class alone, add the divisor weights by the trivial bound and the Cauchy step at the end of Lemma \ref{lem:dist}. Thus \eqref{eq:pre} and \eqref{eq:bad} hold for the new $\eta_0,\eta_1$. No distribution theorem beyond half level is used here for residue classes that vary with the modulus.
+
+\subsection{Subtraction by integration over the actual prime intervals}
+Fix $c,\vec q$, and let $T_1=(1-t)\ell$, $H'=x^{1-t-\beta}$. We need only consider $r'\le H'$ with $\pmin(r')>z$. If a nonempty interval remains after removing $p\le x^\beta$, the right endpoint of the original proportional interval is at least $x^\beta$. The prime number theorem on the original interval gives the uniform upper bound
+\[
+ (1+o(1))\frac{(B-A)x}{a_*r'(T_1-\log r')}.
+\]
+When $H'<1$, this part is empty. The function $1/(T_1-\log r')$ is increasing, so we cannot directly use an upper bound on a prefix sum as a density. Apply Lemma \ref{lem:rough} and associate to each $r'$ the $z$-smooth integers $m'\le z^K$. Write $l=m'r'$. We have $T_1-\log l\ge(\beta-K\zeta)\ell>0$, and the decomposition is unique. Thus
+\begin{align*}
+ \sum_{\substack{r'\le H'\\\pmin(r')>z}}
+ \frac1{r'(T_1-\log r')}
+ &\le\frac{R(z)}{1-\e^{2-K}}\sum_{l\le H'z^K}\frac1{l(T_1-\log l)}\\
+ &\le\frac{R(z)}{1-\e^{2-K}}
+     \left(\log\frac{1-t_0}{\beta-K\zeta}+O(1/\ell)\right).
+\end{align*}
+For the last step, the derivative of the whole integrand has sign given by $1-(T_1-\log l)<0$, so the first term plus the integral bounds it above. Substitute back into \eqref{eq:bad}, divide by \eqref{eq:den}, and use \eqref{eq:Ctwo} to see that the upper limit of the proportion of bad records is at most the left-hand side of \eqref{eq:strict}. Hence a positive proportion remains. Discarding nonsquarefree records and deduplicating at the end use only that $k$ is fixed and $us>0$. In restoring ascending order, new primes at most $x^{vs}$ use $vg<1$, larger nonfinal primes use $(1-t_0)g/2<t_0$, and the last prime uses $\beta(g+1)<1$. This proves the conclusion within \eqref{eq:range}.
+
+\subsection{Two concrete parameter choices}
+Take $g=2$. The table below gives choices not requiring numerical root-finding. Both rows use
+\[
+ \begin{gathered}
+ D_0=10^6,\quad K=30,\quad \zeta=10^{-10},\quad s=10^{-13},
+ \quad (r,u,v)=(0.37,0.38,0.38000038),\\
+ t_0=\sigma-10^{-5},\quad \sigma_0=\sigma-10^{-6},
+ \quad \eta_0=\eta-10^{-5},\quad \eta_1=\eta-5\cdot10^{-6}.
+ \end{gathered}
+\]
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.28}
+\begin{tabular}{cccccc}
+\hline
+$\sigma$ & $\eta$ & $\beta$ & \shortstack{Total exponent\\ upper bound} & \shortstack{Subtraction ratio\\ upper bound} & \shortstack{Remainder\\ lower bound}\\
+\hline
+$3/5$ & $17/33$ & $0.310$ & $0.599991$ & $0.98969799$ & $0.01029801$\\
+$5/8$ & $207/389$ & $0.288$ & $0.624991$ & $0.99222130$ & $0.00777470$\\
+\hline
+\end{tabular}
+\end{center}
+The required total exponent in the table refers to the left-hand side of the second line of \eqref{eq:capa}; the small-block exponent is less than $4\cdot10^{-8}$. In both rows, the exponent slack in the short-sequence upper bound is greater than $4\cdot10^{-6}$. The lower bound is ensured by $us=3.8\cdot10^{-14}>0$ and $\varepsilon<1$. Although $k$ here exceeds $10^{13}$, it is still a constant independent of $X,y$, so these estimates give no practical threshold of validity. To verify the last two columns, set $R_1=(1-t_0)/(\beta-K\zeta)$, $z_1=(R_1-1)/(R_1+1)$. From $\sum_{j=0}^{23}28^j/j!>10^{10}$ we know that $\e^{-28}<10^{-10}$. Use this bound and
+\[
+ \log R_1\le 2\left(z_1+\frac{z_1^3}3+\frac{z_1^5}5+
+       \frac{z_1^7}7+\frac{z_1^9}{9(1-z_1^2)}\right)
+\]
+to substitute into \eqref{eq:strict}, giving strict upper bounds. Subtracting from $f(D_0)\ge0.999996$, the tabulated remainder is a strict lower bound for the lower limit of the proportion of ordered records. Strengthened Corollaries \ref{cor:310} and \ref{cor:288} follow.
+
+\clearpage
+\begin{thebibliography}{11}
+\raggedright
+\setlength{\itemsep}{6pt}
+\bibitem{SW} G. Sarajian and A. Weingartner.
+An extension of smooth numbers: multiple dense divisibility.
+\arxiv{2504.02699v2}, 2025.
+\bibitem{PW} C. Pomerance and A. Weingartner.
+On primes and practical numbers. \arxiv{2007.11062v3}, 2020.
+\bibitem{Aq} W. Aquila.
+Practical numbers at a fixed shift and in squarefree sums.
+\href{https://hexagonmath.org/pdf/2612.01519v1}{Hexagon 2612.01519v1}, 2026.
+\bibitem{LiSmooth} J. D. Lichtman. Primes in arithmetic progressions to large moduli, and shifted primes without large prime factors. \arxiv{2211.09641v1}, 2022.
+\bibitem{Maynard} J. Maynard. Primes in arithmetic progressions to large moduli II: Well-factorable estimates. \emph{Mem. Amer. Math. Soc.} \textbf{306} (2025), no. 1543.
+\doi{10.1090/memo/1543}. \arxiv{2006.07088v1}.
+\bibitem{LiSieve} J. D. Lichtman.
+A modification of the linear sieve, and the count of twin primes.
+\emph{Algebra Number Theory} \textbf{19} (2025), no. 1.
+\doi{10.2140/ant.2025.19.1}. Page and equation numbers here refer to \arxiv{2109.02851v2}.
+\bibitem{Vaughan} R. C. Vaughan.
+\href{https://personal.science.psu.edu/rcv4/Bombieri.pdf}{The Bombieri--Vinogradov theorem}. Lecture notes, Pennsylvania State University.
+\bibitem{Ked} K. S. Kedlaya.
+\href{https://kskedlaya.org/18.785/largesieve2.pdf}{A multiplicative large sieve inequality}.
+MIT 18.785, Analytic Number Theory, 2007.
+\bibitem{FR} É. Fouvry and M. Radziwiłł.
+Level of distribution of unbalanced convolutions.
+\emph{Ann. Sci. Éc. Norm. Supér.} (4) \textbf{55} (2022), no. 2, 537--568.
+\doi{10.24033/asens.2501}. \arxiv{1811.08672v1}.
+\bibitem{PasP} A. Pascadi.
+On the exponents of distribution of primes and smooth numbers.
+\arxiv{2505.00653v2}, 2025.
+\bibitem{PasC} A. Pascadi.
+Sums of Kloosterman fractions and applications.
+\arxiv{2611.34917v1}, 2026.
+\end{thebibliography}
+\end{document}
