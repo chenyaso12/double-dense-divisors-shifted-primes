@@ -1,0 +1,718 @@
+\documentclass[UTF8,a4paper,zihao=-4]{ctexart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[left=28mm,right=28mm,top=26mm,bottom=27mm,headheight=16pt,headsep=7mm,footskip=13mm]{geometry}
+\usepackage{hyperref}
+\hypersetup{unicode=true,colorlinks=true,linkcolor=black,citecolor=black,urlcolor=black,pdftitle={二重稠密除数与移位素数的统一计数},pdfauthor={Pengcheng Chen}}
+\ctexset{section={name={},number=\arabic{section},format=\large\bfseries,beforeskip=3ex plus 1ex minus .5ex,afterskip=1.4ex},subsection={format=\normalsize\bfseries,beforeskip=2.2ex,afterskip=1ex}}
+\linespread{1.12}
+\setlength{\parskip}{0pt plus .4pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\proofname}{证明}
+\newtheoremstyle{paper}{7pt plus 2pt}{6pt plus 2pt}{\normalfont}{}{\bfseries}{}{.8em}{}
+\theoremstyle{paper}
+\newtheorem{thm}{定理}
+\newtheorem{prop}{命题}
+\newtheorem{lem}{引理}
+\newtheorem{cor}{推论}
+\newtheorem{impcor}{加强推论}
+\newcommand{\e}{\mathrm e}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:#1}}
+\newcommand{\startpaper}{\begin{center}\vspace*{1.2ex}{\LARGE\bfseries 二重稠密除数与移位素数的统一计数\par}\vspace{1.3ex}\end{center}}
+\newenvironment{summary}{\begin{list}{}{\setlength\leftmargin{1.5em}\setlength\rightmargin{1.5em}}\item\relax\small\textbf{摘要}\quad}{\end{list}\vspace{.5ex}}
+\makeatletter
+\def\ps@review{\def\@oddhead{\vbox{\hbox to\textwidth{\small\songti 二重稠密除数与移位素数的统一计数\hfil\thepage}\vskip 3pt\hrule height .35pt}}\let\@evenhead\@oddhead\def\@oddfoot{}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{review}
+\allowdisplaybreaks[2]
+\widowpenalty=8500
+\clubpenalty=8500
+\raggedbottom
+
+\newcommand{\B}{\mathcal B}
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\C}{\mathcal C}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\ph}{\varphi}
+\newcommand{\pmin}{P^-}
+\newcommand{\pmax}{P^+}
+\begin{document}
+\thispagestyle{plain}
+\startpaper
+\begin{center}Pengcheng Chen\\[.4ex]1 January 2027\end{center}
+\begin{summary}
+称正整数 $n$ 为二重 $y$ 稠密，如果在其正因子中只保留那些自身的相邻正因子比不超过 $y$ 的数，所得序列仍含 $1,n$ 且相邻比不超过 $y$。
+在固定比例区间 $(AX,BX]$（$0<A<B\le1$）内，同时要求 $n+2$ 为素数及 $\pmax(n)\le X^{0.33}$，我们证明这类整数的个数在 $3\le y\le X$ 上一致地与
+$X(\log y)^\alpha/(\log X)^{1+\alpha}$ 同阶，其中 $\alpha=\lambda_{1/2}=2.46206\ldots$ 是 Sarajian 与 Weingartner 的计数指数。
+同阶下界允许恰含两枚 $3$ 且其余素因子互异。完全平方自由时精确起点为 $5$。
+证明先构造满足小素因子限制的前缀，再用三重良分解权保留移位素数，最后对最大素因子过大的部分反向上筛。
+文末分别给出光滑指数 $0.310$ 和 $0.288$ 的加强推论。
+
+\smallskip\noindent\textbf{关键词}\quad 稠密除数，移位素数，线性筛，三重良分解权，最大素因子
+\end{summary}
+
+\section{问题与结果}
+正整数的素因子按非降次序列出，重数计入。$\pmax(n),\pmin(n)$ 分别是最大、最小素因子，约定 $\pmax(1)=1,\ \pmin(1)=+\infty$。用 $\PP$ 表示素数集，$\mu$ 表示莫比乌斯函数。固定 $0<A<B\le1$，写 $I_X=(AX,BX]$，$L=\log X$。本文的对数为自然对数，所有有限小数表示所写的精确有理数。计数估计均指 $X\to\infty$，一致性包括隐常数和起效门槛均不依赖于 $y$。
+
+若正整数 $n$ 的正因子按递增次序排列后，相邻两项之比都不超过 $y$，则称 $n$ 为一重 $y$ 稠密，组成的集合记为 $D_{1,y}$。若 $\{d:d\mid n,\ d\in D_{1,y}\}$ 含 $1,n$ 且按同样次序的相邻比都不超过 $y$，则记 $n\in D_{2,y}$。例如 $12\in D_{2,2}$，而 $6\notin D_{2,2}$，因为后者的合格因子为 $1,2,6$。
+
+\begin{thm}\label{thm:main}
+设 $\alpha=\lambda_{1/2}$，定义见下文。对所有实数 $3\le y\le X$ 一致有
+\begin{equation}\label{eq:main}
+ \#\{n\in I_X\cap D_{2,y}:n+2\in\PP,\ \pmax(n)\le X^{0.33}\}
+ \asymp_{A,B} \frac XL\left(\frac{\log y}{L}\right)^\alpha .
+\end{equation}
+再限 $n=9m$、$(m,6)=1$、$\mu^2(m)=1$，结论不变。若改限 $\mu^2(n)=1$，则同一估计对 $5\le y\le X$ 一致成立。各式均可删去最大素因子条件。起点 $3$ 和完全平方自由时的起点 $5$ 都不能下移，低于起点时对充分大的 $X$ 计数为零。
+\end{thm}
+
+Sarajian 与 Weingartner \cite[定理 1、2、5]{SW} 确定了普通整数的多重稠密计数阶，并研究了上下筛支撑的交集。Pomerance 与 Weingartner \cite[定理 1]{PW} 研究满足素因子前缀限制的移位素数，他们的阈值函数满足 $\theta(m)\ge m$。本文在固定 $y$ 时需要处理量级为 $m^{1/2}$ 的阈值。在实用数与固定移位问题上，Aquila \cite[命题 3.1]{Aq} 已用接近平方根的除数和粗糙余因子来控制表示重数。这里对最大素因子的要求更严，为此要使指定的因子乘积越过平方根，再对同一批有序记录作反向扣除。若只限制 $p-h$ 的最大素因子，Lichtman \cite[定理 1.1]{LiSmooth} 已给出指数 $0.2844$ 的下界。本文研究在同一个数上同时施加前缀、移位素数和最大素因子条件后，如何仍然获得关于 $y$ 一致的同阶上下界。本文的下界由合数给出，不涉及两个数同时为素数的下界。
+
+\subsection{逐个素因子的比较集}
+先对任意 $a>0$ 定义两类集合。写 $n=p_1\cdots p_j$，$p_1\le\cdots\le p_j$，$d_i=p_1\cdots p_i,\ d_0=1$。将 $1$ 纳入下列两类，并对每一枚 $p_i$ 分别施加条件
+\[
+ \B_{a,y}:\quad p_i\le y d_{i-1}^a,\qquad
+ \B^*_{a,y}:\quad p_i\le\max\{y,(y d_{i-1})^a\}.
+\]
+两条上限都随前积非降。由 \cite[定理 2]{SW}，
+\begin{equation}\label{eq:sand}
+ \B^*_{1/2,y}\subseteq D_{2,y}\subseteq \B_{1/2,y}\qquad(y\ge2).
+\end{equation}
+对 $a>0$，可用下述极限定义本文的指数
+\[
+ \lambda_a=\lim_{U\to\infty}
+ \frac{\log U-\log\#(\B_{a,2}\cap[1,U])}{\log\log U}.
+\]
+由 \cite[定理 3 式 (4)、定理 4 及表 2]{SW}，极限存在且为正，等于该文所定义的 $\lambda_a$，并且对 $U\ge w\ge2$ 一致有
+\begin{equation}\label{eq:SW}
+ \#(\B_{a,w}\cap[1,U])\asymp_a U\left(\frac{\log w}{\log U}\right)^{\lambda_a}.
+\end{equation}
+平方自由子集满足相同上界，其下界在 $w\ge w_0(a)$ 时成立。后文只在这个范围使用平方自由下界。特别地，$\lambda_{1/2}=2.46206\ldots$。
+
+从此固定 $g\ge1$，取 $a=1/g$。此时 $\B^*_{a,y}\subseteq\B_{a,y}$。固定 $h\in\mathbb Z\setminus\{0\}$，以 $\ell_1<\ell_2<\cdots$ 表示不整除 $h$ 的素数，$P_i=\prod_{j\le i}\ell_j,\ P_0=1$。定义
+\begin{equation}\label{eq:ystart}
+ y_{\rm U}=\max_{i\ge1}\frac{\ell_i}{P_{i-1}^a},
+ \qquad y_{\rm L}=\max_{i\ge1}\min\{\ell_i,\ell_i^g/P_{i-1}\}.
+\end{equation}
+由于 $\log P_{i-1}\sim\ell_i$，两最大值均由有限位置达到。
+\begin{thm}\label{thm:general}
+设 $1\le g<67/33$，$\beta=0.33$。取 $\mathcal A=\B_{a,y}$ 或 $\B^*_{a,y}$，则对 $\ell_1\le y\le X$ 一致有
+\begin{equation}\label{eq:general}
+ \#\{n\in I_X\cap\mathcal A:n+h\in\PP,\ \pmax(n)\le X^\beta\}
+ \asymp_{A,B,g,h,\beta} \frac XL\left(\frac{\log y}{L}\right)^{\lambda_a}.
+\end{equation}
+要求平方自由时，两类的起点分别换为 $y_{\rm U}$ 和 $y_{\rm L}$。各起点均为精确起点，低于它时充分大 $X$ 的计数为零。可删去最大素因子限制，也可要求 $n$ 为合数。
+\end{thm}
+
+零区间立即可证。对充分大的 $X$，$n+h>|h|$ 为素数蕴含 $(n,h)=1$。一般情形若不能放入 $\ell_1$，则无大样本。平方自由时取 \eqref{eq:ystart} 中的一个最大位置 $i$。若 $y$ 低于起点，则即使用尽较小的允许素数，$\ell_i$ 仍无法作为下一枚。跳过它也无法放入更大的素数，故 $n\le P_{i-1}$。
+
+证明分两路。上界在升序积首次达到小幂次时停止，用加权的普通整数计数控制所有停止点。下界在固定筛限下识别完整的小素因子部分，再补入一列有序素数。补入后的模数超过平方根，余因子却已足够短，至多含一枚超过指定上限的素因子。这使得两次筛选能够按相同的表示数相减。第 \ref{sec:improve} 节才使用加强推论所需的额外分布定理。
+
+\section{停止前缀与统一上界}\label{sec:up}
+以下 $\lambda=\lambda_a$，$\ph,\tau,\omega$ 分别表示欧拉函数、正因子数和不同素因子数。设
+\[
+ W(n)=\prod_{\substack{p\mid n\\p>2}}\frac{p-1}{p-2},\quad
+ R(z)=\prod_{p\le z}(1-1/p),\quad
+ V(z)=\prod_{2<p\le z}\left(1-\frac1{p-1}\right).
+\]
+素数变量的积与和只取素数。由 Mertens 定理，$R(z),V(z)\asymp1/\log z$，且
+\begin{equation}\label{eq:Ctwo}
+ \frac{V(z)}{R(z)}=2\prod_{2<p\le z}\left(1-\frac{1}{(p-1)^2}\right)\longrightarrow 2C_2>0 .
+\end{equation}
+
+\subsection{平方上筛的一个恒等式}
+先给出两次上筛都要用的形式。在一组素数上取 $0<\nu(p)<1$，令 $b(p)=\nu(p)/(1-\nu(p))$，并按乘法延拓到由这些素数组成的平方自由数。以下求和只在这类数上进行。置
+\[
+ G(Y)=\sum_{d\le Y}b(d),\qquad
+ \xi_d=\frac{\mu(d)b(d)}{\nu(d)G(Y)}
+                \sum_{\substack{m\le Y/d\\(m,d)=1}}b(m)\quad(d\le Y).
+\]
+则 $\xi_1=1$，$|\xi_d|\le\prod_{p\mid d}(1-\nu(p))^{-1}$。由
+$1/\nu((d,e))=\sum_{r\mid(d,e)}1/b(r)$ 得
+\begin{equation}\label{eq:sq}
+ \sum_{d,e\le Y}\xi_d\xi_e\nu([d,e])
+ =\sum_{r\le Y}\frac1{b(r)}
+       \left(\sum_{\substack{d\le Y\\r\mid d}}\xi_d\nu(d)\right)^2
+ =\frac1{G(Y)} .
+\end{equation}
+代入 $\xi_d$，按 $l=dm$ 合并，内和中 $\sum_{r\mid d\mid l}\mu(d)$ 仅 $l=r$ 时非零，故内和为 $\mu(r)b(r)/G(Y)$。若筛掉各个指定的禁根，则剩余样本在相应平方权中只有 $d=1$ 项，平方为 1，故可由对全体样本的平方和上估。
+
+\subsection{带局部因子的停止质量}
+\begin{lem}\label{lem:stop}
+对 $2\le y\le U$ 一致有
+\begin{equation}\label{eq:w}
+ \sum_{\substack{n\le U\\n\in\B_{a,y}}}W(n)
+ \ll_a U\left(\frac{\log y}{\log U}\right)^\lambda .
+\end{equation}
+固定 $0<s<10^{-4}$，设 $2\le y<X^{s/100}$，$Y=X^s,\ Z=yY^a$。把 $\B_{a,y}$ 中不小于 $Y$ 的数的升序积截在首次达到 $Y$ 的位置。对所有不同的截断值 $c$，有
+\begin{equation}\label{eq:stop}
+ \sum_c\frac{R(\pmax(c))W(c)}c
+ \ll_{a,s}\left(\frac{\log y}L\right)^\lambda .
+\end{equation}
+\end{lem}
+\begin{proof}
+写 $W(n)=\sum_{d\mid n}w(d)$，其中偶数上 $w(d)=0$，奇数上
+$w(d)=\mu^2(d)\prod_{p\mid d}(p-2)^{-1}$。从 $dm\in\B_{a,y}$ 删除组成 $d$ 的素因子，每个剩余素因子之前的积至多缩小 $d$ 倍，故 $m\in\B_{a,yd^a}$，重数不影响此论证。若 $d\le\sqrt U$，由 \eqref{eq:SW} 可计的 $m$ 至多为
+\[
+ \ll_a \frac Ud\left(\frac{\log y}{\log U}\right)^\lambda(1+\log d)^\lambda .
+\]
+当 $yd^a>U/d$ 时右式亦覆盖平凡上界。因 $\sum w(d)d^{-1/2}<\infty$，这段求和满足 \eqref{eq:w}，而 $d>\sqrt U$ 的贡献 $\le U\sum_{d>\sqrt U}w(d)/d\ll U^{3/4}$。
+
+记 $P=\pmax(c)$。允许在同一素数的幂中间停止，此时也有 $P\le Z$，$Y\le c\le YZ$。在 $c$ 后接入只由 $(P,Z]$ 内素数组成的任意平方自由数 $m$，所有新素因子都合格。其调和和为
+$\prod_{P<p\le Z}(1+1/p)\asymp R(P)/R(Z)$。归一化后各素数独立以概率 $1/(p+1)$ 入选，故 $\E\log m\le\log Z+O(1)$。由 Markov 不等式，限 $m\le Z^4$ 仍留固定比例。由 $cm$ 的首次越界位置唯一可恢复 $c$，且 $W(cm)\ge W(c)$。故 \eqref{eq:stop} 左侧至多为
+\[
+ \ll R(Z)\sum_{\substack{Y\le v\le YZ^5\\v\in\B_{a,y}}}\frac{W(v)}v .
+\]
+在 $O_s(L)$ 个倍长段上用 \eqref{eq:w}，再用 $\log Z\asymp_{a,s}L$，即得结论。
+\end{proof}
+
+\subsection{余因子的两类禁根}
+当 $y\ge X^{s/100}$，由素数计数上界 $O_h(X/L)$ 即可。其余情形取引理 \ref{lem:stop} 的 $c,P$，则 $c,P\le X^{0.001}$。只需计 $(c,h)=1$ 时的 $n=cm\in I_X$，其中 $\pmin(m)\ge P$ 且 $cm+h$ 为素数。
+
+对 $p\le X^{0.01}$，若 $p<P$ 禁止 $m\equiv0\pmod p$，若 $p\nmid c$ 禁止 $cm+h\equiv0\pmod p$。前一禁根在 $p=P$ 处必须放开。两根在 $p\mid h$ 时重合。设 $\rho(p)$ 为不同禁根数，若 $\rho(p)=p$（可能在 2 处发生），计数为零。否则略去零根数的素数，令 $\nu(p)=\rho(p)/p$。普通奇素数 $p<P$ 的因子为 $(1-1/p)^2(1-1/(p-1)^2)$，$p\mid c$ 时相对它多出 $(p-1)/(p-2)$。$p>P$ 恰有一个禁根。把 $2,P$ 和整除 $h$ 的素数计入常数，得
+\[
+ \prod_{p\le X^{0.01}}(1-\rho(p)/p)\ll_h L^{-1}R(P)W(c).
+\]
+用 \eqref{eq:sq}，取 $Y_1=X^{0.1}$。全 Euler 乘积 $\prod(1+b(p))$ 归一化后 $\E\log d=\sum\nu(p)\log p\le0.02L+O(1)$，故 $G(Y_1)$ 至少为全积的固定比例。中国剩余定理给每个最小公倍数 $l$ 的计数误差至多 $2^{\omega(l)}$。因 $|\xi_d|\le3^{\omega(d)}$，给定 $l$ 的有序对至多 $3^{\omega(l)}$，总误差 $\ll X^{0.2}L^{O(1)}$。这里和下文使用固定阶除数矩估计，它由 $\tau(d)^j\le\tau_{2^j}(d)$ 及展开多重除数函数得到，这里 $\tau_k$ 计正整数的有序 $k$ 因子分解。事实上将一个 $p^e$ 的 $k$ 因子分解中每个因子再分成两个，所得分法至少有 $e+1$ 种，归纳即得该不等式。
+
+故每个 $c$ 至多贡献 $O_h(XR(P)W(c)/(cL))+O(X^{0.2}L^{O(1)})$。由 \eqref{eq:stop} 求和，误差合计 $\ll X^{0.201}L^{O(1)}$。这已证明 \eqref{eq:general} 无最大素因子限制的上界，对任意固定 $g\ge1$ 都有效。
+
+\section{下界所需的小素因子部分}\label{sec:seed}
+本节把平方自由计数的已知起点 $w_0$ 与题目的局部起点分开。令 $M$ 为固定正整数，$(M,h)=1$ 且 $M,h$ 奇偶相反。最终的整数写成 $n=Mb$，取 $x=X/M,\ \ell=\log x$。以下保留 $s$ 为充分小的固定正数，$M$ 的选择不依赖 $X,y$。
+
+\begin{lem}\label{lem:seed}
+在定理 \ref{thm:general} 规定的各自起点处及以上，可选择 $M$ 和互异的奇平方自由数集合 $\C$，其中 $(c,Mh)=1$，$Mc$ 属于所选的比较集，且
+\begin{align}
+ x^s\le c\le x^{1.08s},\qquad &\pmax(c)^{g+1}\le M x^{1.09s},\label{eq:cs}\\
+ &\sum_{c\in\C}\frac1c\gg \ell(\log y/L)^\lambda .\label{eq:mass}
+\end{align}
+要求平方自由时可取 $M$ 平方自由。所有 $c$ 的素因子都超过同一个固定的 $T\ge\max(2,|h|,\pmax(M))$。
+\end{lem}
+\begin{proof}
+令 $y'=\min(y,x^{s/100})$，$w=w_0(y')^a$，其中 $w_0\ge2$ 充分大，使 \eqref{eq:SW} 的平方自由下界可用。对充分大的 $X$ 有 $\log w\asymp_{a,s,w_0}\log y$，$w<x^{s/2}$。在 $U_1=x^{1.02s},U_2=x^{1.06s}$ 之间，若 $C(U)$ 是平方自由 $\B_{a,w}$ 计数函数，则
+\begin{equation}\label{eq:sumv}
+ \sum_{\substack{U_1<v\le U_2\\v\in\B_{a,w}}}\frac{\mu^2(v)}v
+ =\frac{C(U_2)}{U_2}-\frac{C(U_1)}{U_1}+\int_{U_1}^{U_2}\frac{C(t)}{t^2}\dd t
+ \gg_{a,s}\ell(\log w/\ell)^\lambda .
+\end{equation}
+积分给出右端，负项小一个对数因子。
+
+令 $\mathcal P_T=\prod_{p\le T}p$，把上式中的 $v$ 写成 $dc$，其中 $d=(v,\mathcal P_T)$。保留 $d\le M/w_0^g$ 的项。此时 $c$ 内每一枚素数 $p$ 以前的积若为 $d'$，则
+\begin{equation}\label{eq:delete}
+ p^g\le w^g d d'\le y'Md' .
+\end{equation}
+所以只要 $M$ 自身合格，$Mc$ 在相应比较集中。对最后一枚使用 \eqref{eq:delete}，再用 $c\le x^{1.08s}$，得 \eqref{eq:cs}。下限来自 $c>U_1/\mathcal P_T$，因 $T$ 固定。
+
+两种情形都要求 $T\ge\max(2,|h|,\ell_1)$，允许重复时再取 $M=\ell_1^j\ge w_0^g\mathcal P_T$，故所有项都保留。平方自由时取 $M=\prod_{\ell_i\le T}\ell_i$，由 \eqref{eq:ystart} 每一枚均可通过。两种取法都保证所需奇偶性和互素性。
+
+为估计后一取法的损失，固定 $d\mid\mathcal P_T$。用 $v/d\in\B_{a,wd^a}$ 并在 $[U_1/d,U_2/d]$ 分倍长段，由 \eqref{eq:SW} 得 \eqref{eq:sumv} 中 $d\mid v$ 的部分至多
+\[
+ \ll_{a,s}\frac{(1+\log d)^\lambda}{d}\,\ell(\log w/\ell)^\lambda .
+\]
+对任何固定 $T$，只须先规定 $\log\mathcal P_T\le0.01s\ell$，隐常数即与 $T,d,y$ 无关。因此相对于 \eqref{eq:sumv}，丢弃部分至多为
+\[
+ \ll_{a,s,w_0} 2^{\pi(T)}(1+\log\mathcal P_T)^\lambda/M=o(1)\qquad(T\to\infty),
+\]
+其中 $\log M\sim T$。先选 $T$ 使损失小于一半，再固定 $M$ 和足够大的 $X$ 门槛。每个 $c$ 至多对应 $2^{\pi(T)}$ 个 $v$，$1/c\ge1/v$，故对互异的 $c$ 有 \eqref{eq:mass}。
+\end{proof}
+
+固定 $r>1.09/(g+1)$，取统一截断 $z=x^{rs}$。由 \eqref{eq:cs}，$\pmax(c)\le z$。于是
+\begin{equation}\label{eq:H}
+ \HH=\sum_{c\in\C}\frac{V(z)W(c)}c\gg (\log y/L)^\lambda .
+\end{equation}
+更重要的是，若 $b=cm$ 且 $\pmin(m)>z$，则 $c$ 恰为 $b$ 中所有不超过 $z$ 的素因子按重数所成的积。这给出分解中的唯一性，与 \eqref{eq:sumv} 删去固定小因子时的有界重数是两个不同的问题。
+
+\section{保留移位素数的分解引理}\label{sec:transfer}
+本节和下节的整数变量为 $b\in I_x$，所检验的是 $Mb+h$。这样可同时处理固定乘数和移位。固定 $(M,h)=1$、$M\ge1$ 且 $M,h$ 奇偶相反。给定 $0<\delta\le0.0003$ 和一族互异的奇平方自由数 $c\in\C$，假设 $(c,Mh)=1$，每个 $c$ 配有实数 $z_c$，满足
+\begin{equation}\label{eq:cond}
+ c\le x^{1.3\delta},\qquad \pmax(c)\le z_c,\qquad
+ \e^{\sqrt\ell}\le z_c\le x^{0.44\delta}.
+\end{equation}
+每个 $b\le x$ 至多有 $R_*$ 个表示 $b=cm$、$\pmin(m)>z_c$，$R_*$ 为固定常数。设
+\[
+ \HH=\sum_{c\in\C}V(z_c)W(c)/c\ge\ell^{-J}
+\]
+其中 $J>0$ 固定。允许 $\C,z_c$ 随 $x$ 变化。以下的隐常数可以依赖 $A,B,M,h,\delta,J,R_*$，与 $\C,z_c$ 的具体选择无关。置
+\[
+ \Q=\{q\in\PP:x^{0.46\delta}<q\le x^{0.46005\delta}\},\quad
+ k=\left\lceil\frac{0.596}{0.46\delta}\right\rceil,\quad H_{\Q}=\sum_{q\in\Q}1/q .
+\]
+由素数定理 $H_{\Q}\to\log(0.46005/0.46)>0$。$k$ 虽可很大，但在取极限前已经固定。对 $\vec q\in\Q^k$ 写 $Q(\vec q)=\prod_iq_i$。一条记录由 $c,\vec q,b'$ 组成，满足
+\begin{equation}\label{eq:record}
+ a_*=cQ(\vec q),\qquad b=a_*b'\in I_x,\qquad
+ \pmin(b')>z_c,\qquad Mb+h\in\PP .
+\end{equation}
+元组有序，先允许重复。用同一基准
+\begin{equation}\label{eq:den}
+ \mathcal M=(B-A)\frac{x}{\ell}H_{\Q}^{\,k}\HH W(|Mh|)
+\end{equation}
+衡量下筛和要扣除的部分。
+
+\begin{prop}\label{prop:transfer}
+在上述假设下，对充分大的 $x$，满足 \eqref{eq:record} 且 $\mu^2(b)=1$、$\pmax(b)\le x^{0.33}$ 的记录数大于 $0.046\mathcal M$。其中互异 $b$ 的个数 $\gg x\HH/\ell$。
+\end{prop}
+
+\subsection{小模数合并与三重良分解权}
+称 $\Lambda$ 为水平 $D$ 的三重良分解权，如果对每个实分解 $D=D_1D_2D_3,\ D_i\ge1$，均有 $\Lambda=\gamma_1*\gamma_2*\gamma_3$，其中 $*$ 是 Dirichlet 卷积，$|\gamma_i|\le1$，支撑于 $[1,D_i]$。所用外部输入为 Maynard \cite[定义 2、定理 1.1]{Maynard}。对固定非零整数 $h$ 及任意固定 $\varepsilon,H>0$，若 $D\le t^{3/5-\varepsilon}$，则
+\begin{equation}\label{eq:may}
+ \sum_{\substack{d\le D\\(d,h)=1}}\Lambda(d)
+       \left(\pi(t;d,h)-\frac{\pi(t)}{\ph(d)}\right)
+ \ll_{h,H,\varepsilon} t(\log t)^{-H}.
+\end{equation}
+这里 $\pi(t;d,h)$ 计 $p\le t,\ p\equiv h\pmod d$，$\pi(t)$ 也含右端点。对 \cite[第 1 页]{Maynard} 的严格端点约定，将 $t$ 换为 $\lfloor t\rfloor+1/2$，必要时把 $\varepsilon$ 减半即可。式 \eqref{eq:may} 只估计整个带权和的绝对值。
+
+写 $\Pi$ 为 $(MAx+h,MBx+h]$ 中的素数个数，$\pi_I(l)$ 为其中 $p\equiv h\pmod l$ 的个数。对 $m_0=M$，以及 $M$ 偶时的 $m_0=2M$，取
+\[
+ E_{m_0}(c,d)=\sum_{\vec q\in\Q^k}
+ \left(\pi_I(m_0cdQ(\vec q))-\frac{\Pi}{\ph(m_0cdQ(\vec q))}\right).
+\]
+$d$ 取所有奇平方自由数，$(d,h)=1,\ \pmax(d)\le z_c,\ d\le(z_c+1)^4$，含 $d=1$。对任意固定 $H>0$，
+\begin{equation}\label{eq:cd}
+ \sum_c\sum_d |E_{m_0}(c,d)|\ll_H x\ell^{-H}.
+\end{equation}
+
+为证此式，先把全部 $\vec q$ 求和，再为每对 $(c,d)$ 取相位 $\epsilon_{c,d}$，使 $\epsilon_{c,d}E_{m_0}(c,d)=|E_{m_0}(c,d)|$。小块 $u=m_0cd$ 的系数
+$\rho(u)=\sum_{m_0cd=u}\epsilon_{c,d}$ 满足 $|\rho(u)|\le\tau(u)$。不要求 $(c,d)=1$。对充分大的 $x$，小块的全部素因子都小于 $\min\Q$，故从 $l=uQ(\vec q)$ 可唯一读回 $u$。任意 $j$ 枚补入素数的卷积系数至多 $j!$。
+
+按以 $x$ 为底的对数计算，$u$ 的上限为 $(1.3+4\cdot0.44)\delta+o(1)\le0.000918+o(1)$。每个素数块的上限为 $0.46005\delta$，且
+\[
+ k\cdot0.46005\delta
+ \le(0.596+0.46\delta)\frac{0.46005}{0.46}<0.59621.
+\]
+因而 $l<x^{0.599}$。对 $(c,d)$ 取相位不会改变素数块的系数，因为 $d$ 的范围只依赖 $c$。对任意 $m>0$，先删去 $\tau(u)>\ell^m$ 的项。用 $\pi_I(l)+\Pi/\ph(l)\ll_M x\tau(l)/l$，损失至多
+\[
+ \ll_M x k!\ell^{-m}\sum_{l\le x^{0.599}}\frac{\tau(l)^3}{l}
+ \ll_{M,k} x\ell^{8-m}.
+\]
+取 $m>H+9$。余下模数权是截断的 $\rho$ 与 $k$ 份 $\ind_{\Q}$ 的卷积。
+
+给定 $D_1D_2D_3=x^{0.599}$，因 $\max_i\log_x D_i\ge0.599/3>0.000918$，先把完整小块放入最大容量，随后按各块的统一上限依次放入素数块。当前容量不够就转到下一组。至多两处未用容量各小于 $0.46005\delta$。即使计入这些损失，所需总指数也至多
+\[
+ 3.06\delta+(0.596+0.46\delta)\frac{0.46005}{0.46}
+       +2\cdot0.46005\delta+o(1)<0.597397
+\]
+对充分大的 $x$ 成立。每组按本组素数个数的阶乘归一，含小块的一组再除以 $\ell^m$。三处分母乘积至多 $\ell^m k!$，将余下缩放置于任一组，空组用单位卷积元。于是同一总权除以 $\ell^m k!$ 后符合任意指定的三分法。只用了上限，分组不依赖具体的元组。两个素数区间端点均为 $\asymp x$，$x^{0.599}$ 小于各端点的 $0.5995$ 次幂，且所有模数与 $h$ 互素。分别应用 \eqref{eq:may} 并取对数精度 $H+m+2$ 以抵消归一化损失，得到 \eqref{eq:cd}。
+
+\subsection{线性下筛和局部密度}
+固定 $c$，让 $\vec q$ 和所计素数 $p$ 生成正整数 $b'=(p-h)/(McQ(\vec q))$ 的多重集，只留整数且 $b'$ 为奇数。若 $M$ 奇则 $h$ 偶，奇性自动。若 $M$ 偶，须从模 $McdQ(\vec q)$ 的计数减去模 $2McdQ(\vec q)$ 的计数。因 $\ph(2M)=2\ph(M)$，后一操作把中心减半。整除 $h$ 的奇素数不可能整除 $b'$，否则 $p$ 将是 $h$ 的素因子。
+
+以 $d\mid b'$ 计数，其主项为 $X_c\nu_c(d)$，其中
+\begin{align*}
+ X_c&=\frac{\Pi}{2^{\ind_{2\mid M}}\ph(M)\ph(c)}
+           \sum_{\vec q\in\Q^k}\frac1{\ph(Q(\vec q))},\\
+ \nu_c(p)&=
+ \begin{cases}
+ 0,&p\mid h,\\
+ 1/p,&p\mid Mc,\\
+ 1/(p-1),&p\nmid Mch
+ \end{cases}\qquad (2<p\le z_c).
+\end{align*}
+置 $\nu_c(2)=0$，并对平方自由数作乘法延拓。$p\mid Mc$ 时多乘一枚 $p$ 使模数的欧拉函数乘 $p$，这包含 $c,d$ 不互素的情形。把密度在更大的素数上按同样规则延拓，仅作为筛维数条件的辅助函数。除固定素数外 $\nu_c(p)=1/p+O(p^{-2})$，故对 $2\le w\le z$ 一致满足
+\[
+ \prod_{w\le p<z,\ p>2}(1-\nu_c(p))^{-1}
+   =\frac{\log z}{\log w}\left(1+O_{M,h}(1/\log w)\right).
+\]
+这里用的是 \cite[第 7--8 页]{LiSieve} 中 $V(w)/V(z)$ 的定义，即上述倒数乘积。该文式 (2.3) 中间的乘积漏印了倒数。
+使用 Iwaniec 线性筛的下界形式，见 \cite[定理 2.10 及式 (2.3)--(2.5)]{LiSieve}。具体说，设 $z_c^+=\lfloor z_c\rfloor+1/2$，取固定 $D_0>1$，水平 $(z_c^+)^{D_0}$。筛掉 $p<z_c^+$ 的奇素数后，下界主项为实际集合大小乘
+$\prod_{2<p\le z_c}(1-\nu_c(p))(f(D_0)+O(\varepsilon))$，误差由常数 $O_\varepsilon(1)$ 乘水平以内、筛内素数构成的平方自由模数误差绝对值之和控制。具体地，取 $D=(z_c^+)^{D_0}$。由该文式 (2.4)，余项权分为至多 $\exp(\varepsilon^{-3})$ 个水平为 $D$ 的良分解权。对每一个取分解 $D=D\cdot1$，可知逐项模至多为 1，支撑在 $d\le D$。精度 $\varepsilon$ 先固定，主项中 $O(\varepsilon)$ 的常数对 $c$ 一致。若用集合表述此定理，可给每个副本加上筛内素数全积的适当倍数使之互异，所有相关整除指标不变。
+
+取 $D_0=4$。对由 $2<p\le z_c$ 组成的平方自由数 $d$，记 $T_c(d)$ 为上述多重集中 $d\mid b'$ 的个数，$E_c(d)=T_c(d)-X_c\nu_c(d)$。若 $(d,h)>1$，则 $E_c(d)=0$。其余 $d$ 上，$E_c(d)$ 等于 $E_M(c,d)$，当 $M$ 偶时再减 $E_{2M}(c,d)$。原筛定理中的余项为
+\[
+ T_c(d)-T_c(1)\nu_c(d)=E_c(d)-\nu_c(d)E_c(1).
+\]
+故将实际大小换为 $X_c$，在主项和余项中合计至多另付
+\[
+ \ll_\varepsilon |E_c(1)|\left(1+\prod_{2<p\le z_c}(1+\nu_c(p))\right)
+ \ll_{\varepsilon,M,h}\ell\,|E_c(1)|.
+\]
+末步用 Mertens 定理。所有余项对 $c$ 求和后均由 \eqref{eq:cd} 控制。线性筛函数满足
+\begin{equation}\label{eq:sieve}
+ \begin{aligned}
+ &tF(t)=2\e^\gamma\ (1\le t\le3),\qquad tf(t)=0\ (1\le t\le2),\\
+ &(tF(t))'=f(t-1)\ (t>3),\qquad (tf(t))'=F(t-1)\ (t>2),
+ \end{aligned}
+\end{equation}
+故 $f(4)=\e^\gamma\log3/2$。
+
+逐个奇素数比较，得到精确恒等式
+\begin{equation}\label{eq:local}
+ \frac{M}{2^{\ind_{2\mid M}}\ph(M)\ph(c)}
+       \prod_{2<p\le z_c}(1-\nu_c(p))
+   =W(|Mh|)\frac{V(z_c)W(c)}c.
+\end{equation}
+确实，在 $p\mid M$ 处，$M/\ph(M)$ 的局部因子和 $1-1/p$ 相消。在 $p\mid h$ 处没有禁根。在 $p\mid c$ 处相对于 $1/c$ 作同样的相消。三类相对 $V$ 均多出 $(p-1)/(p-2)$，而 $2$ 处的因子已抵消。固定的 $Mh$ 的素因子最终全在筛限以内。
+
+即使 $\vec q$ 有重复，$Q(\vec q)/\ph(Q(\vec q))=1+O_k(x^{-0.46\delta})$。由 $\Pi\sim M(B-A)x/\ell$、$H_{\Q}\gg1$ 及 $\HH\ge\ell^{-J}$，则 $\mathcal M\gg x\ell^{-J-1}$。在 \eqref{eq:cd} 中取 $H>J+3$，先让 $x\to\infty$，再令 $\varepsilon\downarrow0$，得
+\begin{equation}\label{eq:good}
+ \liminf_{x\to\infty}\frac{\#\{\text{满足 \eqref{eq:record} 的记录}\}}{\mathcal M}
+ \ge f(4).
+\end{equation}
+这是对所有 $c$ 合计的结论，不要求逐个 $c$ 有素数下界。
+
+\section{反向上筛与正余量}\label{sec:reverse}
+由 \eqref{eq:cond} 和 $k$ 的取值，$x^{0.596}\le a_*\le x^{0.59661}$，故 $b'\le x^{0.404}$。若 $\pmax(b)>x^{0.33}$，则 $b'=rp$，其中 $p>x^{0.33}$ 是唯一这样大的素因子，$r\le x^{0.074}$ 且 $\pmin(r)>z_c$。暂时去掉 $Mb+h$ 为素数的要求，用 $A_*(b)$ 记符合这一分解及 $b\in I_x$ 的记录数。对每个 $b$，$c$ 至多有 $R_*$ 种，指定有序素数至多有 $\lfloor1/(0.46\delta)\rfloor^k$ 种，$p,r$ 随之确定。因此 $A_*$ 一致有界。
+
+\subsection{带权平均分布}
+\begin{lem}\label{lem:dist}
+对 $d\ge1$ 及单位类 $u\bmod d$ 定义
+\[
+ \Delta(d,u)=\sum_{b\equiv u\bmod d}A_*(b)
+              -\frac1{\ph(d)}\sum_{(b,d)=1}A_*(b).
+\]
+对任意固定 $H>0$ 和整数 $j\ge0$，
+\begin{equation}\label{eq:dist}
+ \sum_{d\le x^{0.495}}\tau(d)^j\max_{(u,d)=1}|\Delta(d,u)|
+       \ll_{H,j} x\ell^{-H}.
+\end{equation}
+\end{lem}
+\begin{proof}
+写 $b=mp$，$m=cQ(\vec q)r\le x$。给 $m$ 赋系数，计所有符合上述 $c,\vec q,r$ 条件的表示，不含 $mp\in I_x$ 的限制。由对 $m$ 本身使用 $R_*$ 假设，该系数同样有界。$p$ 的条件仅为 $p>x^{0.33},\ mp\in I_x$。按 $m\sim M_1,\ p\sim N$ 分倍长段，这里 $n\sim U$ 表示 $U<n\le2U$。非空块满足 $M_1N\asymp x$，$x^{0.33}/2\le N\le x^{0.404}$。
+
+先取 $j=0$。字符正交扣去主字符，余下每个字符由模 $t>1$ 的本原字符诱导，写 $d=tw$，不要求 $(t,w)=1$。取绝对值后余类系数的模为 1。额外的 $(mp,w)=1$ 分别放入两列，且 $1/\ph(tw)\le1/(\ph(t)\ph(w))$。当 $t\le\ell^{J_1}$ 时，在每个 $m$ 对应的素数区间用 Siegel--Walfisz 定理的字符形式 \cite[第 2 页，Theorem variant]{Vaughan}。两端点与 $N$ 同阶，且 $\log N\asymp\ell$，故在该定理中可取指数 $J_1+1$。去掉素数幂并分部求和，取两端点之差，得到 $O_{J_1,K}(N\ell^{-K})$。删去整除 $w$ 的素数至多另损 $O(\ell)$。每个 $t$ 至多 $\ph(t)$ 个字符，且 $\sum_{w\le x}1/\ph(w)\ll\ell$，故可在选定 $J_1$ 后取 $K$ 足够大。
+
+对其余 $t\sim T$，固定 $w$，将 $m$ 对应的整数区间指示在模 $H_1$ 上作有限 Fourier 展开，其中 $4N+4<H_1\asymp N$。几何和给第 $j'$ 个归一化系数的一致上界
+$O((1+\min(j',H_1-j'))^{-1})$。提取该上界，把剩余有界因子并入 $m$ 的系数，素数列只乘 $\e^{2\pi i j'p/H_1}$。频率代价共 $O(\ell)$。固定频率后两列均不依赖 $t$。用乘法大筛 \cite[定理 3，式 (1)]{Ked}
+\[
+ \sum_{t\le2T}\frac{t}{\ph(t)}\sum_{\chi\bmod t}^{*}
+ \left|\sum_{n\le U}\alpha_n\chi(n)\right|^2
+ \ll (U+T^2)\sum_{n\le U}|\alpha_n|^2
+\]
+和 Cauchy 不等式，星号限本原字符。由 $1/t\ll1/T$，除去频率及 $w$ 求和的对数因子，每块至多为
+\[
+ \ll \frac{\sqrt{M_1N(M_1+T^2)(N+T^2)}}{T}
+ \ll \frac xT+\frac{x}{\sqrt{M_1}}+\frac{x}{\sqrt N}+\sqrt x\,T .
+\]
+因 $\ell^{J_1}/2<T\le x^{0.495}$，各块求和后选 $J_1$ 充分大即可。对 $w$ 的和式可由展开 $w/\ph(w)=\sum_{l\mid w}\mu^2(l)/\ph(l)$ 得到。
+
+最后记 $E_d=\max_{(u,d)=1}|\Delta(d,u)|$。由 $A_*(b)$ 有界，$E_d\ll x\tau(d)/d$，故
+\[
+ \left(\sum_d\tau(d)^jE_d\right)^2
+ \le\left(\sum_d E_d\right)\left(\sum_d\tau(d)^{2j}E_d\right).
+\]
+第二因子 $\ll x\ell^{O_j(1)}$，提高第一因子的对数精度即得 \eqref{eq:dist}。
+\end{proof}
+
+\subsection{预筛后的乘法中心}
+为供后文共用，设在 $d\le x^{\eta_1}$、$(d,Mh)=1$ 时，对 $u=-h\overline M\bmod d$ 已有 \eqref{eq:dist} 的带权和界，只需这一单位类。固定 $0<\eta_0<\eta_1<1$。基础版取
+$\eta_1=0.495,\ \eta_0=0.49$。令 $Z=\exp(\ell^{1/4})$，
+\[
+ W_Z(b)=\prod_{\substack{2<p\le Z\\p\mid b}}\frac{p-1}{p-2}.
+\]
+先筛掉 $Mb+h$ 中所有不超过 $Z$ 的素因子。因 $(c,Mh)=1$ 且除 $c$ 外的全部因子所含素数均超过 $z_c>|2Mh|$，每个被计的 $b$ 为奇数且 $(b,Mh)=1$，故 $2$ 及整除 $Mh$ 的素数都无禁根。对平方自由 $d\le x^{\eta_0}$，记预筛后 $d\mid Mb+h$ 的加权计数为 $S_d$。则
+\begin{align}
+ S_d&=X_*\nu(d)+r_d,\qquad
+ X_*=W(|Mh|)V(Z)\sum_b A_*(b)W_Z(b),\label{eq:pre}\\
+ \nu(d)&=\ind_{\pmin(d)>Z}/\ph(d),\qquad
+ \sum_{d\le x^{\eta_0}}\mu^2(d)\tau(d)^4|r_d|\ll_H x\ell^{-H} .\notag
+\end{align}
+
+若 $d$ 含小素因子，两个计数项都为零。其余 $d$ 上，对 $p\le Z,\ p\nmid 2Mh$ 的禁根作 Bonferroni 容斥，截在 $K_0=\lceil C_H\log\ell\rceil$ 附近相邻两阶。小素数部分 $e\le Z^{K_0+1}=x^{o(1)}$，$ed\le x^{\eta_1}$。从 $ed$ 可唯一拆回 $e,d$，且 $\tau(d)^4\le\tau(ed)^4$，故两阶中的总余项均由带权分布式控制。注意 $(ed,Mh)=1$，每个精确计数都使用类 $-h\overline M\bmod ed$。对给定 $b$，中心中每个小素数的禁根密度为 $\ind_{p\nmid b}/(p-1)$。两相邻截断的主项差至多
+\[
+ \frac{1}{\ph(d)}\frac{(O(\log\ell))^{K_0}}{K_0!}.
+\]
+由 Euler 乘积 $\sum_{d\le x}\mu^2(d)\tau(d)^4/\ph(d)\ll\ell^{16}$，选 $C_H$ 充分大即可恢复完整乘积。保留的大模数中心为
+\[
+ W(|Mh|)V(Z)\sum_b A_*(b)W_Z(b)\frac{\ind_{(b,d)=1}}{\ph(d)}.
+\]
+小素数乘积至多 1。删除大模数互素条件时，对每个 $b$ 产生的带权代价至多
+\[
+ \ll \ell^{16}\sum_{\substack{p\mid b\\p>Z}}\frac{16}{p-1}
+ \ll \ell^{17}/Z .
+\]
+这证明了 \eqref{eq:pre}。此外，补入的素数和 $b'$ 的因子均在 $Z$ 以上，故逐条记录有 $W_Z(b)=W_Z(c)\le W(c)$。
+
+\subsection{反向平方上筛}
+取 $Y=x^{\eta_0/2}$，在 \eqref{eq:sq} 中只用 $p>Z$，令 $\nu(p)=1/(p-1)$，$b(p)=1/(p-2)$，这里 $b(p)$ 仅表示该恒等式的辅助函数。对已预筛的对象，$Mb+h$ 为素数时大于 $Y$，故可用
+$\big(\sum_{d\le Y,\ d\mid Mb+h}\xi_d\big)^2$ 上估其素数指示。$|\xi_d|\le\tau(d)$，每个最小公倍数 $l$ 的系数至多 $3^{\omega(l)}\tau(l)^2\le\tau(l)^4$，恰由 \eqref{eq:pre} 覆盖。
+
+我们需要 $G(Y)\ge(1-o(1))R(Z)\log Y$。先以 $1/d$ 代替 $b(d)$ 下估，暂不要求平方自由。对 $Y^{\ell^{-1/4}}\le U\le Y$，用相邻两阶 $K_1\asymp C\log\ell$ 截断容斥来计 $\pmin(d)>Z,\ d\le U$。主项尾由 $(\sum_{p\le Z}1/p)^{K_1}/K_1!$ 控制，取 $C$ 使之 $\ll\ell^{-10}$。取整误差 $\le Z^{K_1+1}=o(U\ell^{-10})$，因为 $\log U\gg\ell^{3/4}$。因此计数为 $UR(Z)+O(U\ell^{-10})$。分部求和，此范围内的调和和即为 $(1+o(1))R(Z)\log Y$。重复大素因子至多损失 $(1+\log Y)\sum_{p>Z}p^{-2}\ll(1+\log Y)/Z$。
+
+代入 \eqref{eq:sq}、\eqref{eq:pre} 及 \eqref{eq:Ctwo}，记坏记录中仍有 $Mb+h$ 为素数的条数为 $N_{\rm bad}$，得到
+\begin{equation}\label{eq:bad}
+ N_{\rm bad}\le (1+o(1))\frac{2C_2 W(|Mh|)}{(\eta_0/2)\ell}
+       \sum_b A_*(b)W_Z(b)+O_H(x\ell^{-H}).
+\end{equation}
+这里与 \eqref{eq:local} 出现同一个 $W(|Mh|)$。$R$ 含 2 而 $V$ 不含，这解释了 \eqref{eq:bad} 的因子 2。
+
+\subsection{粗糙余因子的调和和}
+\begin{lem}\label{lem:rough}
+对固定 $K>2$，$z$ 充分大时
+\[
+ \sum_{\substack{m\le z^K\\\pmax(m)\le z}}\frac1m
+ \ge\frac{1-\e^{2-K}}{R(z)}.
+\]
+因而对任意 $H'\ge1$，
+\begin{equation}\label{eq:rough}
+ \sum_{\substack{r\le H'\\\pmin(r)>z}}\frac1r
+ \le\frac{R(z)}{1-\e^{2-K}}(1+\log H'+K\log z).
+\end{equation}
+\end{lem}
+\begin{proof}
+在所有 $z$ 光滑数上给 $m$ 质量 $R(z)/m$。这是概率分布。取 $\kappa=1/\log z$，由 Euler 乘积
+\[
+ \log\E m^\kappa
+ =\sum_{p\le z}\frac{p^\kappa-1}{p}+o(1)
+ \le\frac{\e-1}{\log z}\sum_{p\le z}\frac{\log p}p+o(1)<2 .
+\]
+高次项在 $\kappa\le1/4$ 时逐素数由 $O(p^{-3/2})$ 支配且逐点趋零。首项使用指数函数在 $[0,1]$ 的弦线界。Markov 不等式给第一式。对第二式，将左侧乘第一式中的光滑调和和。每个 $mr$ 唯一分为光滑部分和粗糙部分，故乘积至多 $1+\log(H'z^K)$，其中包含 $r=1$。
+\end{proof}
+
+\subsection{命题 \ref{prop:transfer} 的完成}
+固定 $c,\vec q,r$，大素因子 $p$ 处于
+$(Ax/(a_*r),Bx/(a_*r)]\cap(x^{0.33},\infty)$。若非空，原比例区间右端大于 $x^{0.33}$。只在该原区间用素数定理，统一上界为
+$(1+o(1))(B-A)x/(0.33a_*r\ell)$。取 \eqref{eq:rough} 中 $H'=x^{0.074}$，$z=z_c$，$K=8$。由于 $8\log z_c/\ell\le0.001056$，
+\[
+ \sum_b A_*(b)W_Z(b)
+ \le (1+o(1))\frac{(B-A)x H_{\Q}^k}{0.33}
+       \frac{0.074+0.001056}{1-\e^{-6}}\sum_c\frac{R(z_c)W(c)}{c}.
+\]
+结合 \eqref{eq:bad}，逐 $c$ 用 $2C_2R(z_c)=(1+o(1))V(z_c)$，再除以 \eqref{eq:den}，得到
+\begin{equation}\label{eq:margin}
+ \limsup_{x\to\infty}\frac{N_{\rm bad}}{\mathcal M}
+ \le\frac{0.075056}{0.245\cdot0.33\cdot0.9975}
+ <0.930663084 .
+\end{equation}
+这里 $\e^{-6}<0.0025$ 可由指数级数的前 17 项验证。以下给出 $f(4)$ 的有理下界。记 $H_n=\sum_{j\le n}1/j$。在各单位区间对 $1/t$ 使用严格梯形上界并求和，得 $\gamma>H_n-\log n-1/(2n)$。由几何级数
+\[
+ \log2\le2\sum_{j=0}^{11}\frac{3^{-(2j+1)}}{2j+1}
+       +\frac{2\cdot3^{-25}}{25(1-1/9)} .
+\]
+故 $\gamma>H_{1024}-10\log2-1/2048>0.5772155$。由 \eqref{eq:sieve}，
+\[
+ f(4)>
+ \left(\sum_{j=0}^{12}\frac{0.5772155^j}{j!}\right)
+ \left(\sum_{j=0}^{15}\frac{2^{-(2j+1)}}{2j+1}\right)
+ >0.97835386 .
+\]
+因此 \eqref{eq:good} 减 \eqref{eq:margin} 后，比例的下极限大于 $0.04769077$。
+
+若 $b$ 不平方自由，因 $c$ 平方自由，必有 $p>\e^{\sqrt\ell}$ 使 $p^2\mid b$。这种 $b$ 至多 $O(x\e^{-\sqrt\ell})$ 个。每个 $b$ 的记录数至多 $R_*\lfloor1/(0.46\delta)\rfloor^k$，故删去这些记录只损 $o(\mathcal M)$。对充分大的 $x$，余下超过 $0.046\mathcal M$ 条。最后才以上述固定重数界相除，得命题 \ref{prop:transfer}。这个数值比例只针对有序记录。
+
+\section{基础定理的完成与筛支撑交集}\label{sec:finish}
+\subsection{把新素因子放回升序排列}
+在引理 \ref{lem:seed} 中先固定足够小的 $s\in(0,10^{-4})$，再选
+\[
+ \frac{1.09}{g+1}<r<\frac{0.88}{g},\qquad \delta=2s/g,\qquad z_c=z=x^{rs}.
+\]
+因为 $1\le g<67/33$，这个区间非空，$1.08s<1.3\delta$，$rs<0.44\delta$。对充分大的 $x$，$z\ge\e^{\sqrt\ell}$。由 \eqref{eq:H} 可取 $J=\lambda+1$，且 $R_*=1$。命题 \ref{prop:transfer} 给出
+\[
+ \gg x\HH/\ell\gg (X/L)(\log y/L)^\lambda
+\]
+个互异的奇平方自由 $b=a_*b'\in I_x$，其中 $Mb+h$ 为素数且 $\pmax(b)\le x^{0.33}$。
+
+核查 $c$ 之后的每枚新素因子 $t$。若 $t\le x^{0.46005\delta}$，则 $t^g\le x^{0.9201s}<c$。若 $t$ 更大且非末枚，则 $a_*$ 的每一枚都已在 $t$ 之前，且 $t$ 和至少一个更大因子都在 $b'$ 内，所以
+\[
+ t^g\le (b')^{g/2}\le x^{0.404g/2}<x^{0.596}\le a_* .
+\]
+若 $t$ 为末枚，则 $t^{g+1}\le x^{0.33(g+1)}=o(x)<b$，即 $t^g<b/t$。这三个判断允许 $b'$ 的小素因子与指定的 $q_i$ 交错。因而每一枚都有 $t^g$ 不超过此前的积，两种阈值均通过。乘回 $M$ 后，$n=Mb\in I_X$，$M$ 固定使 $\pmax(n)\le X^{0.33}$。$M$ 与 $b$ 互素，平方自由版本也成立，且所有这些 $n$ 均为合数。这证明了定理 \ref{thm:general}。
+
+\subsection{二重稠密的精确起点和重复次数}
+取 $g=2,h=2$。非平方自由情形 $\ell_1=3$，平方自由下比较集的起点为 $y_{\rm L}=5$。事实上 \eqref{eq:ystart} 中前三项分别为 $3,5,49/15$。从第三项起，$\ell_{i+1}^2/P_i$ 与 $\ell_i^2/P_{i-1}$ 的比小于 $4/\ell_i$，这里用了 Bertrand 定理。结合 \eqref{eq:sand} 即得两项同阶估计。
+
+还需在 $D_{2,y}$ 本身检验必要性。大 $n$ 满足 $n+2$ 为素数必为奇数。若 $y<3$，大奇数不可能一重合格。若 $3\le y<5$，每个大于 1 的一重合格因子都含 3。若 $n>3$ 且 $3\Vert n$，合格因子在 3 后至少为 15，与相邻比限制矛盾。因此 $9\mid n$。同理，当 $5\le y<7$ 时，若 $n>5$ 为奇平方自由数且 $n\in D_{2,y}$，必有 $15\mid n$。否则 $3,5$ 中至多一枚 $p$ 可作最小素因子，下一合格因子至少为 $7p$。两个右端点不能包括，分别有 $n=15,y=5$ 与 $n=21,y=7$，移位为 $17,23$。
+
+为使 $3$ 恰出现两次，在引理 \ref{lem:seed} 的删补构造中取
+\[
+ M=9\prod_{5\le p\le T}p .
+\]
+在 $\B^*_{1/2,3}$ 中两枚 3 均可用，随后 $25\le3\cdot9,\ 49\le3\cdot9\cdot5$。其后相邻位置的 $p^2/d_{\rm prev}$ 之比小于 $4/p$，故 $M$ 合格。由于 $\log M\sim T$，相同的损失估计仍成立。命题 \ref{prop:transfer} 删除平方因子时针对的是乘回 $M$ 以前的 $b$。其所有素因子均大于 $T$，于是 $n=9m$ 且 $(m,6)=1,\ \mu^2(m)=1$。这证明了定理 \ref{thm:main} 的全部断言。对 $h=-2$ 同一局部论证成立。对一般固定非零 $h$，两比较集还给出 $D_{2,y}$ 从 $\ell_1$ 起的普通版本及从 $y_{\rm L}$ 起的平方自由充分范围。
+
+\subsection{上下筛支撑的交集}
+设 $F_g(1)=1$，对 $n>1$ 令 $F_g(n)=\max_{d\mid n,\ d>1}d\,\pmin(d)^g$。在每个最小素因子固定后，最大的相应因子是从它首次出现处起的完整后缀，故
+\begin{equation}\label{eq:fg}
+ F_g(n)/n=\max_i p_i^g/d_{i-1}.
+\end{equation}
+对平方自由 $n$，$F_g(n)\le X$ 正是降序排列中每一位置的此前积乘该位置素数的 $g+1$ 次幂都不超过 $X$，亦即按非严格端点约定的上下 $\beta$ 筛支撑交集，此处筛参数为 $g$。普通整数的相应计数见 \cite[式 (5)、定理 5]{SW}。
+
+\begin{cor}\label{cor:fg}
+取定理 \ref{thm:general} 的参数。对 $1\le Y\le X$ 一致有以下估计，隐常数只依赖 $g,h,\beta$。
+\[
+ \#\{n\le X:F_g(n)\le XY,\mu^2(n)=1,n+h\in\PP,\pmax(n)\le X^\beta\}
+ \asymp\frac XL\left(\frac{\log(2Y)}L\right)^\lambda .
+\]
+可去掉平方自由条件、最大素因子条件或同时去掉两者。
+\end{cor}
+\begin{proof}
+取固定 $C>\max(2,y_{\rm U})$，在 $X/(2C^g)<n\le X/C^g$ 中用 $\B_{1/g,w}$ 的平方自由下界，$w=\min(X,CY^{1/g})$。由 \eqref{eq:fg}，$F_g(n)\le w^g n\le XY$，且 $\log w\asymp_{g,C}\log(2Y)$。
+
+上界先略去 $n\le\sqrt X$。其余分为 $x_j/2<n\le x_j$，$x_j=X/2^j$。满足条件者属于 $\B_{1/g,w_j}$，其中 $w_j=\max(2,(2^{j+1}Y)^{1/g})$。当 $w_j\le x_j$ 时用第 \ref{sec:up} 节无最大素因子限制的上界，避免把 $X^\beta$ 缩小至 $x_j^\beta$。当 $w_j>x_j$ 时用素数计数上界。因 $\log x_j\ge L/2$，两者都至多为
+$\ll (X2^{-j}/L)((\log(2Y)+j)/L)^\lambda$。求和即得。
+\end{proof}
+
+\section{两个加强推论}\label{sec:improve}
+以下结果不参与前六节的证明。每一行的素数分布指数 $\sigma$ 控制带三重良分解权的总和，反向指数 $\eta$ 控制两个序列的卷积在固定余类下的逐模绝对值和。所有指数都只在严格小于所列水平的固定幂次上使用。
+
+\begin{impcor}\label{cor:310}
+定理 \ref{thm:main} 中的 $0.33$ 可换为 $0.310$，包括两种重数限制。所用分布输入为 Maynard \cite[定理 1.1]{Maynard} 和 Fouvry--Radziwiłł \cite[推论 1.1(i)]{FR}。
+\end{impcor}
+\begin{impcor}\label{cor:288}
+采用 Pascadi \cite[定理 1.3(i)]{PasP} 与 \cite[推论 1.4]{PasC} 的两项分布估计，定理 \ref{thm:main} 中的 $0.33$ 可换为 $0.288$，包括两种重数限制。
+\end{impcor}
+更一般地，取
+\[
+ (\sigma,\eta)=(3/5,17/33)\quad\text{或}\quad(5/8,207/389).
+\]
+定理 \ref{thm:general} 与推论 \ref{cor:fg} 在满足下式时也成立，起点仍由各自的 $g,h$ 确定。
+\begin{equation}\label{eq:range}
+ g\ge1,\qquad (1-\sigma)\e^{-\eta/2}<\beta<\min\{1/3,1/(g+1)\}.
+\end{equation}
+下面一并证明。式 \eqref{eq:range} 蕴含 $\beta>0.28$ 且 $g<2.5$，因为 $\eta/2<0.27$ 且 $(3/8)\e^{-0.27}\ge (3/8)\sum_{j=0}^3(-0.27)^j/j!>2/7$。
+
+\subsection{原定理的使用范围}
+第一类输入为 \eqref{eq:may}，把 $3/5$ 写成 $\sigma$。第二行使用 \cite[定义 1.1、定理 1.3(i)]{PasP} 的三重良分解权形式。
+
+对第二类输入，设 $m\sim M_1,\ n\sim N$，$M_1,N\ge2,\ Q\ge1$，$M_1N/2\le X_1\le4M_1N$。两列 $\alpha_m,\beta_n$ 一致有界，短列 $\beta_n$ 满足 Siegel--Walfisz 条件。对固定非零整数 $b_0$ 及任意 $H>0$，所用估计为
+\begin{equation}\label{eq:fr}
+ \sum_{\substack{d\sim Q\\(d,b_0)=1}}
+ \left|\sum_{\substack{m\sim M_1,\ n\sim N\\X_1<mn\le2X_1}}
+ \alpha_m\beta_n\left(\ind_{mn\equiv b_0\bmod d}
+       -\frac{\ind_{(mn,d)=1}}{\ph(d)}\right)\right|
+ \ll_H X_1(\log X_1)^{-H}.
+\end{equation}
+两行均要求 $N\ge\exp((\log X_1)^\varepsilon)$，某个固定 $\varepsilon>0$。其余条件分别是
+\[
+\begin{array}{lll}
+ \text{\cite{FR}} & N\le X_1^{17/36-\varepsilon}Q^{-11/12},
+       & 1\le |b_0|\le X_1/12,\\
+ \text{\cite{PasC}} & Q\le X_1^{207/389-\varepsilon}N^{-468/389},
+       & 1\le |b_0|\le X_1^{175/389}.
+\end{array}
+\]
+归一化有界列即满足原定理的除数界。隐常数还可依赖 $\varepsilon$、系数界和短列条件的常数。文献 \cite{FR} 的模数范围含左端点，保留其中的 $(Q,2Q]$ 只会减小非负和。模数 $d=1$ 的偏差恒为零。
+
+\subsection{参数与正向分解}
+由 \eqref{eq:range} 先选
+\[
+ 0.59<t_0<\sigma,\qquad 0.48<\eta_0<\eta_1<\eta,\qquad
+ \frac2{\eta_0}\log\frac{1-t_0}{\beta}<1.
+\]
+再取充分大的固定下筛参数 $D_0$、$K>2$，以及充分小的 $\zeta>0$，使得
+\begin{equation}\label{eq:strict}
+ \beta>K\zeta,\qquad
+ \frac{2}{\eta_0(1-\e^{2-K})}
+     \log\frac{1-t_0}{\beta-K\zeta}< f(D_0).
+\end{equation}
+这里 $f(D_0)\ge1-4/D_0$ 对 $D_0\ge3$ 足够。为看清此界，在一维筛取密度 $1/p$，用长度为水平以内素数全积的整数区间。各相关模数整除区间长度，筛后比例就是局部乘积。固定筛参数 $t$，令水平趋于无穷、精度趋于零，得 $f(t)\le1\le F(t)$。由 \eqref{eq:sieve}，$[t(F-f)]'=-(F-f)(t-1)$ 对 $t>3$ 成立，且 $3(F(3)-f(3))<4$，故得所需界。
+
+沿用引理 \ref{lem:seed} 和 \eqref{eq:H}，改取
+\[
+ \frac{1.09}{g+1}<r<u<v<\frac1g,\quad
+ z=x^{rs},\quad
+ \Q=\{q\in\PP:x^{us}<q\le x^{vs}\},\quad
+ k=\lceil t_0/(us)\rceil .
+\]
+令 $v/u$ 足够接近 1，再取固定 $s>0$ 足够小。可取 $\sigma_0<\sigma$ 使
+\begin{equation}\label{eq:capa}
+\begin{aligned}
+ &rs\le\zeta,\qquad (1.08+D_0u)s<\sigma_0/3,\\
+ &(1.08+D_0u)s+(t_0+us)v/u+2vs<\sigma_0 .
+\end{aligned}
+\end{equation}
+还可要求第一行分布输入时 $vs+(11/12)\eta_1<17/36$，第二行时 $\eta_1+(468/389)vs<207/389$。这是因为 $\eta_1<\eta$。这些条件均先于 $X$ 的选取。
+
+在第 \ref{sec:transfer} 节把筛限换为统一的 $z$，水平换为 $(\lfloor z\rfloor+1/2)^{D_0}$。记 $t=\log a_*/\ell$，则 $t_0\le t\le1.08s+(t_0+us)v/u<\sigma$。小块 $Mcd$ 或 $2Mcd$ 的上限指数不超过 $(1.08+D_0u)s+o(1)$，可放入最大的一组。两次未用容量共小于 $2vs$，故 \eqref{eq:capa} 给出水平 $x^{\sigma_0}$ 的三重良分解权。此处按新水平将 \eqref{eq:cd} 中的范围扩至 $d\le(z+1)^{D_0}$，在其证明中把模数总水平 $x^{0.599}$ 全部换成 $x^{\sigma_0}$。两个素数区间端点均可取固定的指数损失 $(\sigma-\sigma_0)/2$。截断、取相位与局部密度的计算不变，按新的 $\Q,k,\HH$ 定义 \eqref{eq:den}，则 \eqref{eq:good} 的右端成为 $f(D_0)$。
+
+\subsection{反向分布中的短素数列}
+若 $\pmax(b)>x^\beta$，由于 $b'\le x^{1-t_0}<x^{2\beta}$，$b'=r'p$ 中有唯一的 $p>x^\beta$。去掉 $Mb+h$ 素的条件，仍记表示数为 $A_*(b)$。从有序元组第一位置取出 $q_1$，写
+\[
+ Mb=m q_1,\qquad m=Mcq_2\cdots q_k r'p .
+\]
+系数 $\alpha_m$ 计所有符合条件的 $(c,q_2,\ldots,q_k,r',p)$，包括 $\pmin(r')>z$ 和 $p>x^\beta$，不把 $m q_1\in(MAx,MBx]$ 放入系数。取 $m\le Mx$，从 $m/M$ 的小素因子部分唯一恢复 $c$。其余指定素数的有序选择至多 $\lfloor1/(us)\rfloor^{k-1}$，$p$ 的选择至多 $1/\beta$，$r'$ 由此确定。故 $\alpha_m$ 有界。重复素数在此阶段仍允许，取出固定第一位置不会产生 $k$ 倍因子。把 $M$ 留在 $m$ 内，所需的剩余类固定为 $b_0=-h$。在 \eqref{eq:fr} 的外层只留 $(d,Mh)=1$ 后，中心中的 $(Mb,d)=1$ 等价于 $(b,d)=1$。
+
+将 $m,q_1$ 分为倍长块，只留可能与目标区间相交的块，故 $M_1N\asymp_{A,B,M}x$。对 $Z_1=MBx,MAx$ 分别用精确恒等式
+\[
+ \ind_{m q_1\le Z_1}=
+ \sum_{j\ge0}\ind_{Z_1/2^{j+1}<m q_1\le Z_1/2^j},
+\]
+再将两式相减。因 $M_1N<m q_1\le4M_1N$，每个端点至多三项非空，每项的 $X_1=Z_1/2^{j+1}$ 均满足 $M_1N/2\le X_1\le4M_1N$。同样的拆分适用于中心，逐模用三角不等式即可。这一步没有遗留边界记录。
+
+短列是指定区间与倍长块交集中的素数指示，区间外补零。验证 \cite[定义 1]{FR} 及 \cite[第 5.2 节]{PasC} 的条件时，再交任意 $(Y,2Y]$，仍为区间。若模数 $l\le(\log Y)^{2H+4}$，在两端点用 Siegel--Walfisz 定理。若更大，用 $O(Y/l+1+Y/\ph(l))$ 及 $\ph(l)\gg\sqrt l$。额外互素条件 $(q_1,w)=1$ 使两项合计至多损失 $2\omega(w)$。故对单位类，差均为 $O_H(\tau(w)Y(\log Y)^{-H})$，两篇的附加除数函数均可取 $\tau_2$。
+
+取 $Q\le x^{\eta_1}$，非空块有 $x^{us}/2\le N\le x^{vs}$。由所选严格不等式可固定小的 $\varepsilon>0$，使相应短列长度条件及下限同时满足。固定 $-h$ 满足两篇文献的余类大小条件。按块使用 \eqref{eq:fr}，任意对数精度可支付块数。所得是对 $u=-h\overline M\bmod d$ 的单个偏差的绝对值和。只对这一类，再按引理 \ref{lem:dist} 末尾的平凡界和 Cauchy 步骤加入除数权。于是 \eqref{eq:pre} 与 \eqref{eq:bad} 对新的 $\eta_0,\eta_1$ 成立。这里不对随模数变化的余类使用超过半水平的分布定理。
+
+\subsection{按实际素数区间积分扣除}
+固定 $c,\vec q$，令 $T_1=(1-t)\ell$，$H'=x^{1-t-\beta}$。只需考虑 $r'\le H'$ 且 $\pmin(r')>z$。若截去 $p\le x^\beta$ 后仍非空，则原比例区间的右端至少为 $x^\beta$。原区间上素数定理给出统一上界
+\[
+ (1+o(1))\frac{(B-A)x}{a_*r'(T_1-\log r')}.
+\]
+当 $H'<1$ 时该部分为空。函数 $1/(T_1-\log r')$ 递增，故不能直接把一个前缀和的上界当作密度。使用引理 \ref{lem:rough}，对每个 $r'$ 配入 $z$ 光滑的 $m'\le z^K$。写 $l=m'r'$，有 $T_1-\log l\ge(\beta-K\zeta)\ell>0$，且分解唯一。于是
+\begin{align*}
+ \sum_{\substack{r'\le H'\\\pmin(r')>z}}
+ \frac1{r'(T_1-\log r')}
+ &\le\frac{R(z)}{1-\e^{2-K}}\sum_{l\le H'z^K}\frac1{l(T_1-\log l)}\\
+ &\le\frac{R(z)}{1-\e^{2-K}}
+     \left(\log\frac{1-t_0}{\beta-K\zeta}+O(1/\ell)\right).
+\end{align*}
+最后一步因整个被积函数的导数符号为 $1-(T_1-\log l)<0$，可取首项加积分上估。代回 \eqref{eq:bad}，除以 \eqref{eq:den}，由 \eqref{eq:Ctwo} 得坏记录比例的上极限至多为 \eqref{eq:strict} 左端。故仍留正比例。去平方和最后去重只用 $k$ 固定及 $us>0$。还原升序时，小于等于 $x^{vs}$ 的新素数用 $vg<1$，较大非末枚用 $(1-t_0)g/2<t_0$，末枚用 $\beta(g+1)<1$。这证明了 \eqref{eq:range} 内的结论。
+
+\subsection{两项具体取值}
+取 $g=2$，下表给出无需数值求根的选择。两行共同取
+\[
+ \begin{gathered}
+ D_0=10^6,\quad K=30,\quad \zeta=10^{-10},\quad s=10^{-13},
+ \quad (r,u,v)=(0.37,0.38,0.38000038),\\
+ t_0=\sigma-10^{-5},\quad \sigma_0=\sigma-10^{-6},
+ \quad \eta_0=\eta-10^{-5},\quad \eta_1=\eta-5\cdot10^{-6}.
+ \end{gathered}
+\]
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.28}
+\begin{tabular}{cccccc}
+\hline
+$\sigma$ & $\eta$ & $\beta$ & 所需总指数上界 & 扣除比例上界 & 差额下界\\
+\hline
+$3/5$ & $17/33$ & $0.310$ & $0.599991$ & $0.98969799$ & $0.01029801$\\
+$5/8$ & $207/389$ & $0.288$ & $0.624991$ & $0.99222130$ & $0.00777470$\\
+\hline
+\end{tabular}
+\end{center}
+表中所需总指数指 \eqref{eq:capa} 第二行左端，小块指数小于 $4\cdot10^{-8}$。两行短列上限的指数余量都大于 $4\cdot10^{-6}$。下限由 $us=3.8\cdot10^{-14}>0$ 与 $\varepsilon<1$ 保证。这里 $k$ 虽超过 $10^{13}$，仍是与 $X,y$ 无关的常数，故上述估计不提供实用的起效门槛。为核对末两列，令 $R_1=(1-t_0)/(\beta-K\zeta)$，$z_1=(R_1-1)/(R_1+1)$。由 $\sum_{j=0}^{23}28^j/j!>10^{10}$ 知 $\e^{-28}<10^{-10}$。用此界和
+\[
+ \log R_1\le 2\left(z_1+\frac{z_1^3}3+\frac{z_1^5}5+
+       \frac{z_1^7}7+\frac{z_1^9}{9(1-z_1^2)}\right)
+\]
+代入 \eqref{eq:strict} 即得严格上界。以 $f(D_0)\ge0.999996$ 相减，表中差额为有序记录比例下极限的严格下界。加强推论 \ref{cor:310}、\ref{cor:288} 得证。
+
+\clearpage
+\begin{thebibliography}{11}
+\raggedright
+\setlength{\itemsep}{6pt}
+\bibitem{SW} G. Sarajian and A. Weingartner.
+An extension of smooth numbers: multiple dense divisibility.
+\arxiv{2504.02699v2}, 2025.
+\bibitem{PW} C. Pomerance and A. Weingartner.
+On primes and practical numbers. \arxiv{2007.11062v3}, 2020.
+\bibitem{Aq} W. Aquila.
+Practical numbers at a fixed shift and in squarefree sums.
+\href{https://hexagonmath.org/pdf/2612.01519v1}{Hexagon 2612.01519v1}, 2026.
+\bibitem{LiSmooth} J. D. Lichtman. Primes in arithmetic progressions to large moduli, and shifted primes without large prime factors. \arxiv{2211.09641v1}, 2022.
+\bibitem{Maynard} J. Maynard. Primes in arithmetic progressions to large moduli II: Well-factorable estimates. \emph{Mem. Amer. Math. Soc.} \textbf{306} (2025), no. 1543.
+\doi{10.1090/memo/1543}. \arxiv{2006.07088v1}.
+\bibitem{LiSieve} J. D. Lichtman.
+A modification of the linear sieve, and the count of twin primes.
+\emph{Algebra Number Theory} \textbf{19} (2025), no. 1.
+\doi{10.2140/ant.2025.19.1}. 本文按 \arxiv{2109.02851v2} 标注页码与式号。
+\bibitem{Vaughan} R. C. Vaughan.
+\href{https://personal.science.psu.edu/rcv4/Bombieri.pdf}{The Bombieri--Vinogradov theorem}. Lecture notes, Pennsylvania State University.
+\bibitem{Ked} K. S. Kedlaya.
+\href{https://kskedlaya.org/18.785/largesieve2.pdf}{A multiplicative large sieve inequality}.
+MIT 18.785, Analytic Number Theory, 2007.
+\bibitem{FR} É. Fouvry and M. Radziwiłł.
+Level of distribution of unbalanced convolutions.
+\emph{Ann. Sci. Éc. Norm. Supér.} (4) \textbf{55} (2022), no. 2, 537--568.
+\doi{10.24033/asens.2501}. \arxiv{1811.08672v1}.
+\bibitem{PasP} A. Pascadi.
+On the exponents of distribution of primes and smooth numbers.
+\arxiv{2505.00653v2}, 2025.
+\bibitem{PasC} A. Pascadi.
+Sums of Kloosterman fractions and applications.
+\arxiv{2611.34917v1}, 2026.
+\end{thebibliography}
+\end{document}
